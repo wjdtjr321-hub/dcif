@@ -1,0 +1,60 @@
+<!doctype html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="index,nofollow"/>
+<title>Front</title>
+<link rel="stylesheet" href="/mes/nfront/common/css/style.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/ui.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/font.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/button.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery.scrollbar.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery.toast.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/tui-grid.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/ui.create.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery.paging.css">
+<link rel="stylesheet" href="/mes/front/master/tool/gage/popup/css/searchManufacturer.css">
+<script type="text/javascript" src="/mes/nfront/common/js/tui-grid.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.scrollbar.min.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.toast.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.paging.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.search.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.list.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.create.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.form.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/master/tool/gage/popup/js/searchManufacturer.js"></script>
+</head>
+<body>
+	<div id="mainContent">
+		<div id="search" class="searchArea mainForm">
+			<div class="searchDiv" style="width:100px;">
+				<label class="inputTitle" style="height:19px;">코드</label>
+				<div class="inputWrap">
+					<input type="text" id="code" autocomplete="off">
+					<div class="underline"></div>
+				</div>
+			</div>
+			<div class="searchDiv" style="width:490px;">
+				<label class="inputTitle" style="height:19px;">제조사</label>
+				<div class="inputWrap" style="float:left; padding-right: 5px; width:383px;">
+					<input type="text" id="location" autocomplete="off">
+					<div class="underline"></div>
+				</div>		
+				<button class="btn large" onclick="base.search()">검색하기</button>	
+			</div>
+		</div>
+		<div id="grid"></div>
+ 		<div id="pageArea"></div> 
+	</div>
+</body>
+</html>

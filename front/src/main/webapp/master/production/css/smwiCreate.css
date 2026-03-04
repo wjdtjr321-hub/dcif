@@ -1,0 +1,25 @@
+body {
+	padding: 10px;
+	background-color: #f3f4f8;
+}
+
+.mainForm {
+	padding: 10px;
+	background-color: #fff;
+	border-radius: 3px;
+	box-shadow: 0 4px 4px rgb(87 100 126 / 21%);
+}
+
+.btn-group {
+	margin-top: 10px !important;
+	display: block !important;
+	text-align: center;
+}
+
+.btn.save {
+	width: 70%;
+}
+
+.btn.close {
+	width: 30%;
+}

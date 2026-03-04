@@ -1,0 +1,10 @@
+.addBtn {
+	position:absolute;
+	right:0px;
+	top:5px;
+	right:4px;
+}
+
+td[data-column-name="effctv_dt"] span {
+	width:calc(100% - 35px);
+}

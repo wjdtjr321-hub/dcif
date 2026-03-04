@@ -1,0 +1,9 @@
+html,
+body {
+	overflow: hidden;
+}
+
+.searchArea {
+	height: 75px;
+	padding: 0px 10px;
+}

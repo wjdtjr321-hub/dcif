@@ -1,0 +1,68 @@
+<!doctype html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="index,nofollow"/>
+<title>Front</title>
+<link rel="stylesheet" href="/mes/front/common/css/style.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+<link rel="stylesheet" href="/mes/front/common/css/font.css">
+<link rel="stylesheet" href="/mes/front/common/css/button.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+<link rel="stylesheet" href="/mes/front/common/css/tui-grid.css">
+<link rel="stylesheet" href="/mes/front/master/user/css/createWorkerPopup_snk.css">
+<script type="text/javascript" src="/mes/front/common/js/tui-grid.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.create.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/master/user/js/createWorkerPopup_snk.js"></script>
+</head>
+<body>
+	<div class="mainForm" style="padding:10px;">
+		<div style="float:left;width:40%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">작업자 ID</label>
+			<div class="inputWrap">
+				<input type="text" id="worker_id" autocomplete="off" title="worker_id" disabled>
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:30%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">Category</label>
+			<div class="inputWrap">
+				<select class="customize" id="category" title="Category 선택"></select>
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:30%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">Shift</label>
+			<div class="inputWrap">
+				<select class="customize" id="shift" title="Shift 선택"></select>
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="clear:both;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">Remark</label>
+			<div class="inputWrap">
+				<input type="text" id="remark" autocomplete="off" title="remark">
+				<div class="underline"></div>
+			</div>
+		</div>
+	</div>
+	<div class="btn-group" style="display: flex; justify-content: center; gap:10px;">
+		<button class="btn xlarge color blue save" onclick="base.save()">생성</button>
+		<button class="btn xlarge close" onclick="base.close()">취소</button>
+	</div>
+</body>
+</html>

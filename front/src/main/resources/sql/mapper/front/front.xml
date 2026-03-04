@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mapper.front.FrontMapper">
+  
+  	<select id="systemMenu" resultType="java.util.HashMap">
+		/*+ systemMenu */
+		SELECT
+			*
+			,(SELECT COUNT(0) FROM front.system_menu WHERE parent = t1.code) AS child_count
+		FROM 
+			front.system_menu AS t1
+		WHERE deletion_flag is null
+		<if test="company == 'L01495' or company == 'L17230' or company == 'L33130' or company == 'L50520'">
+		AND EXISTS (SELECT 1
+					FROM jigtool.t_depart_menu_relatn r
+					INNER JOIN master.user u
+					 ON u.depart_cd = r.depart_cd
+					AND u.company = r.comp_cd						  
+					WHERE 1=1
+					AND u.user_id = #{user_id}
+					AND t1.service = r.srvc_nm
+					AND t1.code = r.menu_cd
+					)
+		</if> 
+		AND company = #{company}
+		ORDER BY sort
+	</select>
+	
+	<select id="systemMenuAuth" resultType="java.util.HashMap">
+		/*+ systemMenu */
+		SELECT
+			t1.*
+			,(SELECT COUNT(0) FROM front.system_menu WHERE parent = t1.code) AS child_count
+			,t3.start_page_trot_grp  AS start_page_trot_grp
+			,t3.start_page_trot_user AS start_page_trot_user
+			,SUBSTR(t3.btn_stp,1,1)  AS auth_stp1
+			,'Y'                     AS auth_prcs_yn
+		FROM 
+			front.system_menu AS t1
+		INNER JOIN master.user AS t2
+		 ON t2.company = t1.company
+		AND user_id = #{user_id}
+		INNER JOIN LATERAL (
+			SELECT
+				 menu_seq
+				,start_page_trot_grp
+				,start_page_trot_user
+				,(CASE WHEN btn_stp_user = '' THEN btn_stp_grp ELSE btn_stp_user END) AS btn_stp
+			FROM
+				(
+				SELECT
+					 menu_seq
+					,MAX(start_page_trot_grp) AS start_page_trot_grp
+					,MAX(start_page_trot_user) AS start_page_trot_user
+					,MAX(btn_stp_grp) AS btn_stp_grp
+					,MAX(btn_stp_user) AS btn_stp_user
+				FROM
+					(
+					SELECT
+						 s2.menu_seq
+						,s2.start_page_trot AS start_page_trot_grp
+						,'' AS start_page_trot_user
+						,s2.btn_stp AS btn_stp_grp
+						,'' AS btn_stp_user
+						,'N' AS priority
+					FROM front.user_auth_grp s1
+					INNER JOIN front.user_auth_grp_menu AS s2
+					 ON s2.company = s1.company
+					AND s2.auth_grp_cd = s1.auth_grp_cd 
+					AND s2.use_trot = 'Y'
+					WHERE 1=1
+					AND s1.company = t2.company
+					AND s1.auth_grp_cd = t2.auth_grp_cd
+					AND s1.use_trot = 'Y'
+					UNION
+					SELECT
+						 s1.menu_seq
+						,'' AS start_page_trot_grp
+						,s1.start_page_trot AS start_page_trot_user
+						,'' AS btn_stp_grp
+						,s1.btn_stp AS btn_stp_user
+						,'Y' AS priority
+					FROM front.user_auth_add AS s1
+					WHERE 1=1
+					AND s1.company = t2.company
+					AND s1.user_id = t2.user_id
+					) AS y
+				GROUP BY menu_seq
+			) AS z		
+		) AS t3
+		 ON t3.menu_seq = t1.seq	
+		WHERE t1.deletion_flag IS NULL
+		AND t1.company = #{company}
+		ORDER BY t1.sort
+	</select>
+
+	<select id="userLogin" resultType="java.util.HashMap">
+		/*+ userLogin */
+		SELECT company
+			,user_id
+			,name
+			,department
+			,position
+			,status
+			,tel
+			,mobile
+			,email
+			,CASE 
+				WHEN comp_type_cd = 'SYSNOVA' THEN 'X'
+				ELSE 'P'
+			END AS comp_type_cd
+			,TO_CHAR(update_date, 'YYYY-MM-DD') AS update_date
+			,CAST(COALESCE(fail_cnt, 0) AS TEXT) AS fail_cnt
+			,pswd_reset_flag
+			,'X' AS mes_flag
+			<if test='check == "L02460" or check == "LZ0006" or check == "LBD716" or check =="L53830"'> 
+			,depart_cd
+			</if>
+			,auth_type
+		FROM master.user u
+		WHERE user_id = #{user_id}
+			AND password = CRYPT(#{password}, password)
+			AND STATUS = '1'
+	</select>
+  
+	<select id="companyCheck" resultType="String">
+		/*+ companyCheck */
+		SELECT
+			company
+		FROM
+			master.user u
+		LIMIT 1
+	</select>
+	
+	<select id="getMenuApi" resultType="java.util.HashMap">
+		/*+ getMenuApi */
+        SELECT
+            *
+            ,(SELECT COUNT(0) FROM front.system_menu WHERE parent = t1.code) AS child_count
+        FROM 
+            front.system_menu AS t1
+        <where>
+            <if test="company != null and company != ''">
+                AND company = #{company}
+            </if>
+        </where>
+        ORDER BY sort
+    </select>
+    
+    <insert id="apiHistoryCreate">
+		/*+ apiHistoryCreate */
+		INSERT INTO api.api_history (
+			company
+			,api_name
+			,request
+			,response
+			,create_date
+		) VALUES (
+			#{company}
+			,#{api_name}
+			,#{request}::JSON
+			,#{response}::JSON
+			,CAST(#{create_date} AS TIMESTAMPTZ)
+		)
+	</insert>
+	
+	<select id="findId" resultType="java.util.HashMap">
+		/*+ findId */
+		SELECT
+			user_id
+		FROM
+			master.user u
+		WHERE
+			name = #{name}
+		AND email = #{email}
+		AND status = '1'
+	</select>
+	
+	<update id="findPassword">
+		/*+ findPassword */
+        UPDATE 
+            master.user
+        SET
+            password = CRYPT(#{password}, GEN_SALT('md5'))
+            ,update_date = now()
+        WHERE
+            company     = #{company} 
+        AND user_id     = #{user_id} 
+        AND name     = #{name} 
+        AND email     = #{email} 
+    </update>
+    
+    <select id="apiCallCheck" resultType="java.util.HashMap">
+		/*+ apiCallCheck */
+		SELECT count(0)
+		FROM api.api_history ah
+		WHERE api_name ='https://log.smart-factory.kr/apisvc/sendLogData'
+		AND create_date <![CDATA[>]]> (now() - interval'30 minute')
+	</select>
+	
+	<select id="increaseFailCnt" resultType="int">
+		/*+ increaseFailCnt */
+        UPDATE master.user
+		SET fail_cnt = COALESCE(fail_cnt, 0) + 1
+		WHERE user_id = #{user_id} RETURNING fail_cnt;
+    </select>
+    
+    <update id="resetFailCnt">
+		/*+ resetFailCnt */
+        UPDATE master.user
+		SET fail_cnt = NULL
+		WHERE user_id = #{user_id}
+    </update>
+    
+    <select id="getPswdResetFlag" resultType="java.util.HashMap">
+		/*+ getPswdResetFlag */
+		SELECT company
+			,pswd_reset_flag
+		FROM master.user u
+		WHERE user_id = #{user_id}
+	</select>
+	
+	<insert id="apiLogDataCreate">
+		INSERT INTO api.api_log_data (
+			company
+			,conect_ip
+			,usese
+			,"path"
+			,user_id
+			,datausgqty
+			,create_date
+		)
+		VALUES(
+			#{company}
+			,#{conect_ip}
+			,#{usese}
+			,#{path}
+			,#{user_id}
+			,#{datausgqty}::INT
+			,COALESCE(#{create_date}::TIMESTAMP, NOW())
+		)
+	</insert>
+	<select id="noticeRead" resultType="java.util.HashMap">
+		/*+ noticeRead */
+		SELECT title
+			 , notice
+			 , width
+			 , height
+			 , status
+			 , TO_CHAR((SELECT notice_view_date FROM master.user WHERE user_id = #{user_id}),'YYYY-MM-DD') as notice_view_date
+		FROM front.notice n
+		WHERE status = 'Y'
+		  AND ((SELECT notice_view_date FROM master.user WHERE user_id = #{user_id}) is null
+		  		OR (SELECT notice_view_date FROM master.user WHERE user_id = #{user_id}) <![CDATA[<]]> now()::date )
+	</select>
+	
+	<update id="noticeViewDateUpdate">
+		/*+ noticeViewDateUpdate */
+        UPDATE master.user
+		SET 
+		<choose>
+			<when test="reset != null and reset != ''">
+				notice_view_date = null
+			</when>
+			<otherwise>
+				notice_view_date = now()::date
+			</otherwise>
+		</choose>
+		WHERE user_id = #{user_id}
+    </update>
+    
+</mapper>

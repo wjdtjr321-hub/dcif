@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="robots" content="index,nofollow" />
+	<title>Front</title>
+	<link rel="stylesheet" href="/mes/front/common/css/style.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+	<link rel="stylesheet" href="/mes/front/common/css/font.css">
+	<link rel="stylesheet" href="/mes/front/common/css/button.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+	<link rel="stylesheet" href="/mes/front/master/special/partprice/css/popAplDt.css">
+	<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+	<script type="text/javascript" src="/mes/front/master/special/partprice/js/popAplDt.js"></script>
+</head>
+
+<body>
+	<div class="mainForm">
+		<div style="float:left;width:50%;">
+			<span class="inputArea">
+				<label class="inputTitle"><span class='must'>*</span>적용 완료일</label>
+				<div class="inputWrap" style="width:max-content;">
+					<span style="display:inline-block;">
+						<input type="text" id="target_date" style="width:135px;" autocomplete="off" datetype="date"
+							readonly="readonly">
+						<div class="underline"></div>
+					</span><img src="/mes/front/common/img/icon/calendar_icon.png" class="calendarIcon"
+						target="target_date">
+				</div>
+			</span>
+		</div>
+		<div style="clear:both;"></div>
+	</div>
+	<div style="margin-top:10px;">
+		<span id="info" class="area"><img src="/mes/front/common/img/icon/information-white2.png">&nbsp;&nbsp;
+			<strong style="color: teal;">적용 완료일</strong>을 입력해 주세요.
+			<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;선택한 각 Part 별 수정 가능 여부를 확인,
+			<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;이상이 없으면 입력한 일자로 일괄 수정합니다.
+	</div>
+	<div class="btn-group">
+		<button class="btn xlarge color blue save" onclick="base.save_confirm()">수정하기</button>
+		<button class="btn xlarge close" onclick="parent.popup.close()">취소</button>
+	</div>
+</body>
+
+</html>

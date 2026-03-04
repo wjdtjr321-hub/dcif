@@ -1,0 +1,1075 @@
+<script src="/mes/front/common/js/chart.js"></script>
+<script src="/mes/front/common/js/utils.js"></script>
+<script src="/mes/front/common/js/datalabels.js"></script>
+<div id="createWrap">
+	<div class="listArea">
+		<div class="headSearch mainForm">
+			<span class="inputArea">
+				<label class="inputTitle">시작일</label>
+				<div class="inputWrap">
+					<span style="display: inline-block;"><input type="text" id="start_date" autocomplete="off"
+							readonly="readonly" title="시작일" class="dateInput" size="18" onChange="base.selectCalc()"
+							style="text-align:center">
+						<div class="underline"></div>
+					</span><img src="./front/common/img/icon/calendar_icon.png" class="calendarIcon"
+						target="start_date">
+				</div>
+			</span>
+			<span class="inputArea">
+				<label class="inputTitle">종료일</label>
+				<div class="inputWrap">
+					<span style="display: inline-block;"><input type="text" id="end_date" autocomplete="off"
+							readonly="readonly" title="종료일" class="dateInput" size="18" onChange="base.selectCalc()"
+							style="text-align:center">
+						<div class="underline"></div>
+					</span><img src="./front/common/img/icon/calendar_icon.png" class="calendarIcon" target="end_date">
+				</div>
+			</span>
+			<span class="inputArea" style="width: 60px; float:right; margin:0px">
+				<label class="inputTitle searchBtn">&nbsp;</label>
+				<div class="inputWrap">
+					<button class="btn middle" style="height:34px;width:60px" onclick="base.manual()">매뉴얼</button>
+				</div>
+			</span>
+		</div>
+		<div id="static"></div>
+		<div id="dashBoard">
+			<div style="position:absolute;top:113px;height:33px;width:130px;left:560px;">
+				<!-- 대형품목 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="waitAreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('B', 'D','W210,W220,W300,W310','X')" />
+						</td>
+						<td style="width:10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="waitArea" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('B', 'N','W210,W220,W300,W310','X')" />
+						</td>
+						<td style="width:10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="waitAreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('B', 'F','W210,W220,W300,W310','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:340px;height:33px;width:130px;left:560px;">
+				<!-- F.P.I 공정 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width:10px;"></td>
+						<td style="padding-left:7px;">
+							<input type="text" class="txt-30" id="fpiRunD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','W210,W220','X')" />
+						</td>
+						<td style="width:10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="fpiRun" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W',  'N','W210,W220','X')" />
+						</td>
+						<td style="width:10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="fpiRunF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','W210,W220','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:538px;height:33px;width:130px;left:560px;">
+				<!-- 케미칼 공정 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;"></td>
+						<td style="padding-left:7px;">
+							<input type="text" class="txt-30" id="chemicalD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W300,W310','X')" />
+						</td>
+						<td style="width: 10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="chemical" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W300,W310','X')" />
+						</td>
+						<td style="width: 10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="chemicalF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W300,W310','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:35px;height:76px;width:130px;left:817px;">
+				<!-- Total -->
+				<table style="height: 100%;width: 100%;">
+					<tr style="height: 1px;"></tr>
+					<tr>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="totWorkCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('TOT', 'N')" />
+						</td>
+					</tr>
+					<tr style="height: 16px;"></tr>
+					<tr>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="totWorkDCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('TOT', 'D')" />
+						</td>
+					</tr>
+					<tr style="height: 16px;"></tr>
+					<tr>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="totWorkFCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('TOT', 'F')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:50px;height:38px;width:130px;left:1013px;">
+				<!-- 케미칼 마스킹 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;"></td>
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="CMDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','W100','X')" />
+						</td>
+						<td style="width: 10px;"></td>
+						<td style="padding-left: 1px;">
+							<input type="text" class="txt-29" id="CMCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W',  'N','W100','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left: 1px;">
+							<input type="text" class="txt-29" id="CMFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','W100','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:135px;height:38px;width:130px;left:1013px;">
+				<!-- 마스킹 대기-->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="STK3DCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK3','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left: 1px;">
+							<input type="text" class="txt-29" id="STK3Cnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK3','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left: 1px;">
+							<input type="text" class="txt-29" id="STK3FCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK3','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:135px;height:38px;width:130px;left:1154px;">
+				<!-- 디마스킹-->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="W102DCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W102','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="W102Cnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W102','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="W102FCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W102','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:50px;height:38px;width:130px;left:1154px;">
+				<!-- 페인트 마스킹-->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="PMDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W400','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left: 1px;">
+							<input type="text" class="txt-29" id="PMCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W400','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left: 1px;">
+							<input type="text" class="txt-29" id="PMFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W400','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:50px;height:38px;width:130px;left:1293px;">
+				<!-- 포장 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="packDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W900','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="packCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W900','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="packFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W900','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:50px;height:38px;width:130px;left:1437px;">
+				<!-- 최종검사 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="lastDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W800','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="lastCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W800','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="lastFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W800','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:133px;height:38px;width:130px;left:1437px;">
+				<!-- ID -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="idDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W500','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="idCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W500','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="idFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W500','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:220px;height:38px;width:130px;left:1437px;">
+				<!-- Dot Marking -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="dMarkingDCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('W','D','W700','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="dMarkingCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('W', 'N','W700','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="dMarkingFCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('W','F','W700','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:239px;height:38px;width:130px;left:1197px;">
+				<!-- 프라이머 대기 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="pWaitDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W410','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="pWaitCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W410','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="pWaitFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W410','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:330px;height:38px;width:130px;left:1197px;">
+				<!-- Top 대기 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="tWaitDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','W420','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="tWaitCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','W420','X')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="tWaitFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','W420','X')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:421px;height:38px;width:130px;left:1199px;">
+				<!-- Rework -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="reWorkDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('','D','-','N')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left: 1px;">
+							<input type="text" class="txt-29" id="reWorkCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('', 'N','-','N')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="reWorkFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('','F','-','N')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:506px;height:38px;width:130px;left:1199px;">
+				<!-- 기술검토 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="reviewDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('','D','-','K')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="reviewCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('', 'N','-','K')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="reviewFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('','F','-','K')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:587px;height:38px;width:130px;left:1199px;">
+				<!-- 품질검토 -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="qualityDCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('', 'D','-','F')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="qualityCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('', 'N','-','F')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="qualityFCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('', 'F','-','F')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:587px;height:38px;width:130px;left:1388px;">
+				<!-- scrap -->
+				<table style="height: 100%;width: 100%;">
+					<tr>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="scrapDCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('','D','-','T')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="scrapCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('', 'N','-','T')" />
+						</td>
+						<td style="width: 10px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="scrapFCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('','F','-','T')" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:12px;height:325px;width:150px;left:28px;">
+				<table style="height: 100%;width: 100%;">
+					<!-- E -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="eAreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK1','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="eArea" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','N','STK1','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="eAreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK1','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<tr style="height: 1px;" />
+					<!-- F1 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="f1AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK2-1','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f1Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','N','STK2-1','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f1AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK2-1','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<tr style="height: 1px;" />
+					<!-- F2 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="f2AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK2-2','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f2Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','N','STK2-2','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f2AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK2-2','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<tr style="height: 1px;" />
+					<!-- F3 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="f3AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK2-3','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f3Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','N','STK2-3','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f3AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK2-3','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<!-- F4 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="f4AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK2-6','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f4Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','N','STK2-6','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f4AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK2-6','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<!-- F5 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="f5AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK2-5','X')"
+								style="visibility: hidden;" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f5Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','N','STK2-5','X')"
+								style="visibility: hidden;" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="f5AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK2-5','X')"
+								style="visibility: hidden;" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:120px;height:140px;width:50px;left:206px;">
+				<!-- F.P.I -->
+				<table style="height: 100%;width: 100%;">
+					<tr style="height:6px;" />
+					<tr>
+						<td style="padding-left:6px;">
+							<input type="text" class="txt-29" id="fpiArea" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','FPI','X')" />
+						</td>
+					</tr>
+					<tr style="height:5px;" />
+					<tr>
+						<td style="padding-left:6px;">
+							<input type="text" class="txt-30" id="fpiAreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','FPI','X')" />
+						</td>
+					</tr>
+					<tr style="height:4px;" />
+					<tr>
+						<td style="padding-left:6px;">
+							<input type="text" class="txt-29" id="fpiAreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','FPI','X')" />
+						</td>
+					</tr>
+					<tr style="height:5px;" />
+				</table>
+			</div>
+			<div style="position:absolute;top:120px;height:140px;width:50px;left:278px;">
+				<!-- 입고 -->
+				<table style="height: 100%;width: 100%;">
+					<tr style="height:6px;" />
+					<tr>
+						<td style="padding-left:6px;">
+							<input type="text" class="txt-29" id="totAreaCnt" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','ALL','X')" />
+						</td>
+					</tr>
+					<tr style="height:5px;" />
+					<tr>
+						<td style="padding-left:6px;">
+							<input type="text" class="txt-30" id="totAreaDCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('W', 'D','ALL','X')" />
+						</td>
+					</tr>
+					<tr style="height:4px;" />
+					<tr>
+						<td style="padding-left:6px;">
+							<input type="text" class="txt-29" id="totAreaFCnt" autocomplete="off" title="Factor"
+								value="" readonly="readonly" onclick="base.callPop('W', 'F','ALL','X')" />
+						</td>
+					</tr>
+					<tr style="height:5px;" />
+				</table>
+			</div>
+			<div style="position:absolute;top:14px;height:325px;width:150px;left:349px;">
+				<table style="height: 100%;width: 100%;">
+					<!-- G1 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="g1AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK4-1','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g1Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-1','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g1AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK4-1','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<!-- G2 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="g2AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK4-2','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g2Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-2','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g2AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK4-2','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<!-- G3 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="g3AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK4-3','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g3Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-3','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g3AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK4-3','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<!-- G4 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="g4AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK4-4','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g4Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-4','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g4AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK4-4','X')" />
+						</td>
+						<td style="width:4px;" />
+					</tr>
+					<!-- G5 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="g5AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK4-5','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g5Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-5','X')" />
+						</td>
+						<td style="width: 6px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g5AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK4-5','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+					<!-- G100 -->
+					<tr>
+						<td style="width: 14px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-30" id="g100AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','D','STK4-100','X')" />
+						</td>
+						<td style="width:1px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g100Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-100','X')" />
+						</td>
+						<td style="width:1px;" />
+						<td style="padding-left:1px;">
+							<input type="text" class="txt-29" id="g100AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W','F','STK4-100','X')" />
+						</td>
+						<td style="width: 4px;" />
+					</tr>
+				</table>
+			</div>
+			<div style="position:absolute;top:370px;height:120px;width:524px;left:8px;">
+				<table style="height: 100%;width: 100%;">
+					<tr style="height:3px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-29" id="g6AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-6','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g7AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-7','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-29" id="g8AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-8','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g9AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-9','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g10AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-10','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g11AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-11','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g12AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-12','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-29" id="g13AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-13','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-29" id="g6Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-6','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g7Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-7','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-29" id="g8Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-8','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g9Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-9','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g10Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-10','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g11Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-11','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g12Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-12','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-29" id="g13Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-13','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-30" id="g6AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-6','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-30" id="g7AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-7','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-30" id="g8AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-8','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-30" id="g9AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-9','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g10AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-10','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g11AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-11','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g12AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-12','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-30" id="g13AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-13','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+				</table>
+			</div>
+			<div style="position:absolute;top:519px;height:120px;width:524px;left:8px;">
+				<table style="height: 100%;width: 100%;">
+					<tr style="height:3px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-29" id="g14AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-14','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g15AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-15','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-29" id="g16AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-16','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g17AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-17','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g18AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-18','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g19AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-19','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g20AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-20','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-29" id="g21AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-21','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-29" id="g14Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-14','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g15Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-15','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-29" id="g16Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-16','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g17Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-17','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g18Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-18','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g19Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-19','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g20Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-20','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-29" id="g21Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-21','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-30" id="g14AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-14','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-30" id="g15AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-15','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-30" id="g16AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-16','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-30" id="g17AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-17','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g18AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-18','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g19AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-19','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g20AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-20','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-30" id="g21AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-21','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+				</table>
+			</div>
+			<div style="position:absolute;top:667px;height:120px;width:524px;left:8px;">
+				<table style="height: 100%;width: 100%;">
+					<tr style="height:3px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-29" id="g22AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-22','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g23AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-23','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-29" id="g24AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-24','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g25AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-25','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g26AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK4-26','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g97AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','STK5-1','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g98AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','G98','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-29" id="g99AreaF" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'F','G99','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-29" id="g22Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-22','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g23Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-23','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-29" id="g24Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-24','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-29" id="g25Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-25','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g26Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK4-26','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g97Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','STK5-1','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-29" id="g98Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','G98','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-29" id="g99Area" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'N','G99','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+					<tr>
+						<td style="padding-left:7px;text-align:center;">
+							<input type="text" class="txt-30" id="g22AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-22','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-30" id="g23AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-23','X')" />
+						</td>
+						<td style="padding-left:8px;text-align:center;">
+							<input type="text" class="txt-30" id="g24AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-24','X')" />
+						</td>
+						<td style="padding-left:10px;text-align:center;">
+							<input type="text" class="txt-30" id="g25AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-25','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g26AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK4-26','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g97AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','STK5-1','X')" />
+						</td>
+						<td style="padding-left:9px;text-align:center;">
+							<input type="text" class="txt-30" id="g98AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','G98','X')" />
+						</td>
+						<td style="width:8px;">
+						<td style="padding-left:10px;">
+							<input type="text" class="txt-30" id="g99AreaD" autocomplete="off" title="Factor" value=""
+								readonly="readonly" onclick="base.callPop('W', 'D','G99','X')" />
+						</td>
+					</tr>
+					<tr style="height:1px" />
+				</table>
+			</div>
+			<div id="targetResult" style="position:absolute;top:659px;height:162px;width:1040px;left:548px;"></div>
+		</div>
+	</div>
+</div>

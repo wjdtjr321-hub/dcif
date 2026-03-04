@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="robots" content="index,nofollow" />
+	<title>Front</title>
+	<link rel="stylesheet" href="/mes/front/common/css/style.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+	<link rel="stylesheet" href="/mes/front/common/css/font.css">
+	<link rel="stylesheet" href="/mes/front/common/css/button.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+	<link rel="stylesheet" href="/mes/front/common/css/tui-grid.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.paging.css">
+	<link rel="stylesheet" href="/mes/front/master/special/partprice/css/popDataUpload.css">
+	<script type="text/javascript" src="/mes/front/common/js/tui-grid.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.paging.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.search.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.list.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.create.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+	<script type="text/javascript" src="/mes/front/master/special/partprice/js/popDataUpload.js"></script>
+</head>
+
+<body>
+	<div class="mainForm">
+		<div id="searchBox" class="searchBox">
+			<div class="filebox">
+				<input id="file_nm" class="upload-name" placeholder="파일 찾기 버튼을 클릭하여 엑셀 파일을 선택하세요." disabled="true">
+				<label id="btnFile" for="file">파일 찾기</label>
+				<input type="file" id="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+					onchange="base.getUploadData(this)">
+				<div class="switchTab">
+					<label><input type="radio" class="switch_radio A" name="status" value="A"
+							onclick="base.selectTempData('A')" checked><span>전체</span></label>
+					<label><input type="radio" class="switch_radio N" name="status" value="N"
+							onclick="base.selectTempData('N')"><span>정상</span></label>
+					<label><input type="radio" class="switch_radio U" name="status" value="U"
+							onclick="base.selectTempData('U')"><span>비정상</span></label>
+				</div>
+			</div>
+		</div>
+		<div id="message" style="margin-top:5px;border-left:1px solid #EAEAEA;height:60%;height:20px;">
+			<span id="listCount" style="padding-left:5px;">
+			</span>
+		</div>
+		<div id="grid" style="margin-top:5px;border-left:1px solid #EAEAEA;height:60%;"></div>
+		<div id="pageArea"></div>
+	</div>
+	<div style="padding-top:5px;">
+		<div style="float:left;width:70%;padding-top:5px;height:100%;">
+			<span class="area"><img src="/mes/front/common/img/icon/information-white2.png">
+				&nbsp;&nbsp;<strong style="color: teal;">파일 찾기</strong> 버튼으로 엑셀 파일을 선택 후 내역 항목에서 <strong
+					style="color: teal;">정상 여부</strong>를 확인하세요.<br />
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong style="color: teal;">저장</strong> 버튼으로
+				저장하세요.
+				(* 단 <strong style="color: teal;">정상 데이터만</strong> 저장됩니다.)
+			</span>
+		</div>
+		<div class="btn-group" style="float:right">
+			<button class="btn xlarge color blue" id="btnSave" onclick="base.save_confirm()" disabled>저장</button>
+			<button class="btn xlarge close" onclick="parent.popup.close()" style="margin-left: -4px;">닫기</button>
+		</div>
+	</div>
+</body>
+
+</html>

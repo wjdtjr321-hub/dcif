@@ -1,0 +1,85 @@
+<!doctype html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="index,nofollow"/>
+<title>Front</title>
+<link rel="stylesheet" href="/mes/nfront/common/css/style.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/ui.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/font.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/button.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery.scrollbar.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery.toast.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/tui-grid.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/ui.create.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/ui.popup.css">
+<link rel="stylesheet" href="/mes/nfront/common/css/jquery.paging.css">
+<link rel="stylesheet" href="/mes/front/master/tool/gageBeta/popup/css/searchUser.css">
+<script type="text/javascript" src="/mes/nfront/common/js/tui-grid.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.scrollbar.min.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.toast.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/jquery.paging.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.search.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.list.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.create.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/ui.form.js"></script>
+<script type="text/javascript" src="/mes/nfront/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/master/tool/gageBeta/popup/js/searchUser.js"></script>
+</head>
+<body>
+	<div id="mainContent">
+		<div id="search" class="searchArea mainForm">
+			<div class="searchIputDiv sz116">
+				<label class="inputTitle" style="height:19px;">사용자 ID</label>
+				<div class="inputWrap">
+					<input type="text" id="user_id" autocomplete="off">
+					<div class="underline"></div>
+				</div>
+			</div>
+			<div class="searchIputDiv sz116">
+				<label class="inputTitle" style="height:19px;">사용자 이름</label>
+				<div class="inputWrap">
+					<input type="text" id="name" autocomplete="off">
+					<div class="underline"></div>
+				</div>
+			</div>
+			<div class="searchIputDiv sz116">
+				<label class="inputTitle" style="height:19px;">부서 코드</label>
+				<div class="inputWrap">
+					<input type="text" id="depart_cd" autocomplete="off">
+					<div class="underline"></div>
+				</div>
+			</div>
+			<div class="searchIputDiv sz116">
+				<label class="inputTitle" style="height:19px;">부서명</label>
+				<div class="inputWrap">
+					<input type="text" id="department" autocomplete="off">
+					<div class="underline"></div>
+				</div>			
+			</div>
+			<div class="searchIputDiv sz116">
+				<label class="inputTitle" style="height:19px;">직책</label>
+				<div class="inputWrap">
+					<input type="text" id="position" autocomplete="off">
+					<div class="underline"></div>
+				</div>
+			</div>
+			<div class="searchBtnDiv sz100">
+				<button class="btn large" onclick="base.search()">검색하기</button>
+			</div>
+		</div>
+		<div id="grid"></div>
+ 		<div id="pageArea"></div> 
+	</div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+@charset "utf-8";
+.addBtn {
+	position:absolute;
+	right:0px;
+	top:5px;
+	right:4px;
+}
+
+#form1 {
+	border-left:1px solid #EAEAEA;
+}
+
+.tui-grid-scrollbar-left-bottom {
+	border-left:none !important;
+}
+
+.mainForm .subProjectSelect {
+	display: inline-block;
+}
+
+.mainForm .subProjectSelect select.customize {
+	display: block;
+	height: 45px !important;
+	width: 100px !important;
+	vertical-align: middle;
+	white-space: normal;
+	word-break: break-all;
+}
+
+.mainForm .subProjectSelect .btn {
+	display: block;
+	height: 25px;
+	line-height: 25px;
+	vertical-align: middle;
+	margin-top: 2px;
+	width: 100px;
+}
+
+.subProjectArea {
+	display: inline-block;
+	width: 255px;
+	overflow: overlay;
+	border: 1px solid #EAEAEA;
+	border-radius: 3px;
+	height: 72px;
+	margin-left: 3px;
+	vertical-align: top;
+}
+
+.subProjectArea .line {
+	position: relative;
+	height: 25px;
+	line-height: 25px;
+	border-bottom: 1px solid #EAEAEA;
+	padding: 0px 10px;
+	color: #666;
+}
+
+.subProjectArea .line:hover {
+	background-color: #FAFAFA;
+}
+
+.subProjectArea .line .del {
+	cursor: pointer;
+	display: inline-block;
+	width: 15px;
+	height: 25px;
+	background: url(/mes/front/common/img/icon/close_16.png) center 7px no-repeat;
+	margin-right: 5px;
+	vertical-align: middle;
+}
+
+.subProjectMent {
+	height: 70px;
+	line-height: 70px;
+	text-align: center;
+	font-size: 11px;
+	color: #AAA;
+	letter-spacing: -1px;
+}

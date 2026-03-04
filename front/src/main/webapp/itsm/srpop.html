@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="index,nofollow"/>
+<title>Front</title>
+<link rel="stylesheet" href="/mes/front/common/css/style.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+<link rel="stylesheet" href="/mes/front/common/css/font.css">
+<link rel="stylesheet" href="/mes/front/common/css/file.css">
+<link rel="stylesheet" href="/mes/front/common/css/button.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+
+<link rel="stylesheet" href="https://uicdn.toast.com/editor/latest/toastui-editor.min.css" />
+<link rel="stylesheet" href="/mes/front/itsm/css/srpop.css">
+
+<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/file.js"></script>
+
+<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/itsm/js/srpop.js"></script>
+
+<script type="text/javascript" src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
+
+</head>
+
+<body onload="onLoad()">
+	<div class="mainForm">
+		<div style="float:left;width:40%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle"><span class='must'>*</span>시스템코드</label>
+			<div class="inputWrap">				
+				<input type="text" id="sysCd" autocomplete="off" title="sysCd" readonly="readonly">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:60%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle"><span class='must'>*</span>메뉴Code</label>
+			<div class="inputWrap">
+				<input type="text" id="menuCode" autocomplete="off" title="menuCode" readonly="readonly">
+				<div class="underline"></div>
+			</div>
+		</div> 
+		<div style="float:left;width:40%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle"><span class='must'>*</span>요청자</label>
+			<div class="inputWrap">				
+				<input type="text" id="reqId" autocomplete="off" title="reqId" readonly="readonly">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:60%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">&nbsp;</label>
+			<div class="inputWrap">
+				<input type="text" id="reqNm" autocomplete="off" title="reqNm" readonly="readonly">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:100%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle"><span class='must'>*</span>요청제목</label>
+			<div class="inputWrap">
+				<input type="text" id="csrTitle" autocomplete="off" title="csrTitle" placeholder="요청제목을 입력하세요.">
+				<div class="underline"></div>
+			</div>
+		</div> 
+<!-- 		<div style="float:left;width:100%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;"> -->
+<!-- 			<label class="inputTitle"><span class='must'>*</span>파일첨부</label> -->
+<!-- 			<div id="inputWrapAttach"></div> -->
+<!-- 		</div>  -->
+		<div style="float:left;width:100%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle"><span class='must'>*</span>요청내용</label>
+			<div class="inputWrap">
+				<input type="hidden" id="csrCompCd" autocomplete="off" title="csrCompCd">
+				<div id="editor"></div>
+			</div>
+		</div>
+	</div>
+	<div class="btn-area"><div class="btn-group"><button class="btn xlarge color blue save" onclick="base.create()">저장하기</button><button class="btn xlarge close" onclick="parent.popup.close()">취소</button></div></div>
+</body>
+ <script type="text/javascript">
+    console.log("base", base);
+    console.log("parent.main.nowMenu", parent.main.nowMenu);
+	const Editor = toastui.Editor;
+    
+    const editor = new Editor({
+		el: document.querySelector('#editor'),
+		height: '650px',
+		initialEditType: 'wysiwyg',
+		previewStyle: 'vertical',
+		placeholder: '요청 내용을 입력하세요.'
+	});
+
+   	editor.getHTML();
+    
+  	function onLoad() {
+  		$("#sysCd").val(sessionStorage.getItem("sysCd"));
+  		$("#menuCode").val(parent.main.nowMenu.code);
+  		$("#reqId").val(sessionStorage.getItem("user_id"));
+  		$("#reqNm").val(sessionStorage.getItem("name"));
+  		$("#csrCompCd").val(sessionStorage.getItem("company"));
+  		
+  		let content ='<p>요청 내용을 입력하세요. </p><br><img src="'+ sessionStorage.getItem("capImg") +'"  alt="image.png" contenteditable="false">';
+  		
+   		editor.setHTML(content);
+   		/*
+   		var data = {
+			title:"첨부파일"
+			,id:"attach"
+			,type:"attach"
+			,width:970
+			,height:180
+			,multiple:true
+			,immediate:false
+			,row:4
+			,path:"/master/document/"
+			,targetName:"/master/document/attach"
+			,accept:"*.*"
+   		}
+   		var target = $("#inputWrapAttach");
+   		var attachArea = $("<div/>").appendTo(target).addClass("attachArea").attr({"id":data.id,"name":data.name});
+		var maxSize = (data.maxSize)?data.maxSize:200;
+		file.make({
+			target:data.id
+			,buttonText:"내 PC에서 파일 찾기"
+			,accept:data.accept
+			,multiple:data.multiple
+			,maxSize:maxSize
+			,row:data.row
+			,path:data.path
+			,makeType:data.makeType
+			,targetName:data.targetName
+			,preview:data.preview
+			,startHandler:function(){
+				$("#fu_wrap").show();
+			}
+		});
+		*/
+  	}
+</script>
+</html>

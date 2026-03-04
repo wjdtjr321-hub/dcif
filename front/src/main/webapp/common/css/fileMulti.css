@@ -1,0 +1,30 @@
+body {
+	height: 100%;
+	padding: 10px;
+	background-color: #f3f4f8;
+}
+
+.mainForm {
+	background-color: #fff;
+	border-radius: 3px;
+	box-shadow: 0 4px 4px rgb(87 100 126 / 21%);
+}
+
+.createForm {
+	height: auto !important;
+}
+
+.btn-group {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	margin-top: 10px !important;
+}
+
+.btn.save {
+	width: 80%;
+}
+
+.btn.close {
+	width: 20%;
+}

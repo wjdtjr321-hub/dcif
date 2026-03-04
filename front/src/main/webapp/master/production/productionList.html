@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="robots" content="index,nofollow" />
+	<title>Front</title>
+	<link rel="stylesheet" href="/mes/front/common/css/style.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+	<link rel="stylesheet" href="/mes/front/common/css/font.css">
+	<link rel="stylesheet" href="/mes/front/common/css/button.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.paging.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+	<link rel="stylesheet" href="/mes/front/common/css/tui-grid.css">
+	<link rel="stylesheet" href="/mes/front/master/production/css/productionList.css">
+	<script type="text/javascript" src="/mes/front/common/js/tui-grid.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.paging.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.create.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+	<script type="text/javascript" src="/mes/front/master/production/js/productionList.js"></script>
+</head>
+
+<body>
+	<div class="mainForm">
+		<div style="float:left;width:30%;padding-right:10px;padding-bottom:10px;">
+			<label class="inputTitle">Part No</label>
+			<div class="inputWrap">
+				<input type="text" id="material" autocomplete="off" title="Part No">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:30%;padding-right:10px;padding-bottom:10px;">
+			<label class="inputTitle">Part Name</label>
+			<div class="inputWrap">
+				<input type="text" id="material_name" autocomplete="off" title="Part Name">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:15%;padding-right:10px;padding-bottom:10px;">
+			<label class="inputTitle">Plant</label>
+			<div class="inputWrap">
+				<select class="customize" id="plant" title="Plant"></select>
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:15%;padding-right:10px;padding-bottom:10px;">
+			<label class="inputTitle">Plant No</label>
+			<div class="inputWrap">
+				<input type="text" id="plant_number" autocomplete="off" title="Plant No">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:10%;padding-bottom:10px;margin-top:9px;">
+			<label class="inputTitle"></label>
+			<div class="inputWrap">
+				<div class="btn-area"><button class="btn large color blue" onclick="base.load()">검색</button></div>
+			</div>
+		</div>
+		<div style="clear:both;">
+			<h1 class="divisionTitle" target="form1">제조수순 목록</h1>
+			<div id="form1"></div>
+		</div>
+	</div>
+	<div class="btn-area"><button class="btn xlarge close" onclick="parent.popup.close()">취소</button></div>
+</body>
+
+</html>

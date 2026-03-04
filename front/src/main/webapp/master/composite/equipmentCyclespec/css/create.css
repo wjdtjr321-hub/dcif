@@ -1,0 +1,76 @@
+@charset "utf-8";
+.addBtn {
+	position:absolute;
+	right:0px;
+	top:5px;
+	right:4px;
+}
+
+#form1 {
+	border-left:1px solid #EAEAEA;
+}
+
+.tui-grid-scrollbar-left-bottom {
+	border-left:none !important;
+}
+
+.mainForm .equipmentSelect select.customize {
+	height:30px !important;
+	width:852px !important;
+	vertical-align:middle;
+}
+
+.mainForm .equipmentSelect .btn {
+	height:30px;
+	vertical-align:middle;
+	margin-top:-2px;
+	margin-left:3px;
+	width:56px;
+}
+
+.equipmentArea {
+	overflow:overlay;
+	margin-top:5px;
+	border:1px solid #EAEAEA;
+	border-radius:3px;
+	height:172px;
+}
+
+.equipmentArea .line {
+	position:relative;
+	height:35px;
+	line-height:35px;
+	border-bottom:1px solid #EAEAEA;
+	padding:0px 10px;
+	color:#666;
+}
+
+.equipmentArea .line:hover {
+	background-color:#FAFAFA;
+}
+
+.equipmentArea .line .del {
+	cursor:pointer;
+	display:inline-block;
+	width:15px;
+	height:35px;
+	background:url(/mes/front/common/img/icon/close_16.png) center 12px no-repeat;
+	margin-right:5px;
+	vertical-align:middle;
+}
+
+.equipmentMent {
+	height:170px;
+	line-height:170px;
+	text-align:center;
+	font-size:11px;
+	color:#AAA;
+	letter-spacing:-1px;
+}
+
+.btn.searchEquipment {
+	height:35px !important;
+	vertical-align:middle;
+	margin-top:-2px;
+	margin-left:3px;
+}

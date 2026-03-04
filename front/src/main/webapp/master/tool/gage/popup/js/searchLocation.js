@@ -1,0 +1,118 @@
+var base = {
+	pageSize: 5,
+	page:(hash.get('page'))?hash.get('page'):1,
+	columns: null, 
+	sort: (hash.get("sort"))?hash.get("sort"):"name",
+	sortType: (hash.get("sortType"))?hash.get("sortType"):"ASC",
+	grid: null,
+	data: null,
+	init:function(){
+		try{
+			base.columns = [{
+					title:"Code",id:"code",
+					grid:{width:100, align:"center", sortable:true},
+				},{
+					title:"Location",id:"code_name",
+					grid:{align:"center", sortable:true,resizable:false},
+				},{
+					title:"선택",id:"manage",
+					grid:{resizable:false,width:100, sortable:true}
+				}
+			]; 		
+			base.grid = new ntui.Grid({
+				el: document.getElementById('grid'),
+				bodyHeight: document.documentElement.offsetHeight-200,
+				afterLoad:true,
+				rowHeight:45,
+				scrollX: true,
+				scrollY: true,
+				columns:[],
+				sortDefault:[base.sort,base.sortType],
+				sortHandler:function(data){
+					if(data[0].columnName != "sortKey"){
+						hash.add({"sort":data[0].columnName,"sortType":data[0].ascending==true?"ASC":"DESC"});
+					}
+				},
+				columnOptions: {
+					resizable: true
+				}
+			});
+			base.grid.setColumns(nlist.get(base.columns,"grid"));
+			nlist.set(base.columns);
+			base.load();
+		}catch(e){
+			console.log(e);
+			setTimeout(base.init,100);
+		}
+	},
+	search:function(){
+		base.load();
+	},
+	load:function(){
+		var param = {
+			paging: true,
+			page: base.page,
+			pageSize: base.pageSize,
+			sort: base.sort,
+			sortType: base.sortType,
+			code_type: "measuring_location",
+			code: $("#code").val(),
+			code_name: $("#location").val()
+		};
+
+		param = Object.assign(param,hash.array());
+	    base.grid.dispatch('setLoadingState', 'LOADING');		
+		$.ajax({ 
+			type:"POST",
+			dataType:"json",
+			url:"/mes/nfront/common/getCommonCode",
+			data:param,
+			success:function(json, status, res){
+				try{
+					base.grid.resetData(base.makeData(json.data));
+					$('#pageArea').npaging({
+						total:json.total,
+						pageSize:base.pageSize,
+						page:base.page
+					});
+				}catch(e){
+					console.log(e);
+				}
+			},
+			error:function(e){
+				console.log(e);
+			}   
+
+		});
+	},
+	makeData:function(json){
+		var result = [];
+		var data = null;
+		base.data = json;
+		for(var i=0;i<json.length;i++){
+			data = json[i];
+			result[i] = data;
+			result[i].manage = "<button class='btn middle' onclick='base.select("+i+")'>선택</button>";	
+		}
+		return result;
+	},
+	select:function(index){
+		var data = base.data[index];
+		if(parent.npopup){
+			if(parent.npopup.handler[parent.npopup.cnt-1] != null){
+				parent.npopup.handler[parent.npopup.cnt-1].call(this, data);
+			}
+			parent.npopup.close();	
+		}
+		
+		if(parent.popup){
+			if(parent.popup.handler[parent.popup.cnt-1] != null){
+				parent.popup.handler[parent.popup.cnt-1].call(this, data);
+			}
+			parent.popup.close();	
+		}
+		
+	}
+}
+$(document).ready(base.init);
+$(window).on('hashchange',function(){location.reload();});

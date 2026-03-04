@@ -1,0 +1,35 @@
+@charset "utf-8";
+
+button.btn.disable {
+	border: 1px solid #DADADA !important;
+	background-color: #FAFAFA !important;
+	color: #CCC !important;
+	text-shadow: 0 1px 0 rgba(255,255,255, .9) !important;
+}
+
+input[id="assembly_chk"] + label {
+				width: 20px;
+				height: 20px;	
+				font-size: 16px;	
+				font-family:돋움;
+				font-weight:bold;
+				color: #333;		
+				cursor: pointer;
+				position: relative;
+        		top: 4px;
+        		left: 1px;
+        		right: 1px;
+}
+
+input[id="assembly_chk"] {
+			position: relative;
+        		top: 4px;
+}
+
+span[id="assembly_span"] {
+	background-color:lavender;
+	display:inline-block;
+	width: 65px;
+	height:30px;
+	line-height:25px;
+}

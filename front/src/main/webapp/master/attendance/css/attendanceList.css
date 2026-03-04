@@ -1,0 +1,50 @@
+@charset "utf-8";
+
+button.btn.disable {
+	border: 1px solid #DADADA !important;
+	background-color: #FAFAFA !important;
+	color: #CCC !important;
+	text-shadow: 0 1px 0 rgba(255,255,255, .9) !important;
+}
+
+.descriptionArea {
+	position:absolute;
+	right:240px;
+	top:18px;
+}
+
+.descriptionArea span{
+	display:inline-block;
+	font-weight:normal;
+	font-size:11px;
+	color:#666;
+	margin-left:5px;
+	margin-right:12px;
+	vertical-align:middle;
+}
+
+.descriptionArea .contentArea {
+	width:15px;
+	height:15px;
+	vertical-align:middle;
+	display:inline-block;
+	border-radius:5px;
+}
+
+.descriptionArea .work {
+	border:1px solid rgba(0,0,0,.2);
+	background:rgba(255,255,255,.9);
+}
+
+.descriptionArea .offwork {
+	border:1px solid rgba(0,0,0,.1);
+	background:rgba(0,0,0,.1);
+}
+
+.tui-grid-row-hover td.tui-grid-cell.offwork {
+	background:rgba(0,0,0,.2) !important;
+}
+
+td.tui-grid-cell.offwork {
+	background:rgba(0,0,0,.1);
+}

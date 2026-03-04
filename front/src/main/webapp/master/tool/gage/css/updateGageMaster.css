@@ -1,0 +1,7 @@
+#inspection_date, #purchase_date{
+	width: 93px !important;
+}
+
+.upperInput{
+    text-transform: uppercase;	
+}

@@ -1,0 +1,212 @@
+var base = {
+	init:function(){
+		base.load();
+	},
+	load:function(){
+		var param = {
+			seq:hash.get("seq")
+			,attach:true
+			,attachTargetSeq:hash.get("seq")
+			,attachTargetName:"/master/compositeMaterial/attach"
+		};
+		$.ajax({ 
+			type:"POST",
+			dataType:"json",
+			url:"/mes/master/compositeMaterial/read",
+			data:param,
+			success:function(json, status, res){
+				try{
+					base.set(json);
+				}catch(e){
+					console.log(e);
+				}
+			},
+			error:function(e){
+				console.log(e);
+			}   
+		});
+	},
+	set:function(data){
+		var formData = data.data;
+		var attachData = data.files;
+		createForm.set({
+			width:1000
+			,title:"복합재 조회"
+			,makeType:"view"
+			,divisionType:null
+			,service:"/master/compositeMaterial/update"
+			,defaultValue:{
+				seq:hash.get("seq")
+				,attachDelete:"delete" // "delete = forever delete,update = deletion_flag = 'X'"
+			}
+			,formData:formData
+			,attachData:attachData
+			,beforeHandler:function(){
+				return true;
+			}
+			,afterHandler:function(json){
+				setTimeout(function(){
+					location.reload();
+				},500);
+			},
+			data:[{
+				name:"기본정보"
+				,data:
+				[[
+					{
+						title:"Material"
+						,id:"mtrl_cd"
+						,type:"input"
+						,width:300
+						,maxLength:50
+						,dataType:"all"
+					},
+					{
+						title:"Plant"
+						,id:"plant"
+						,type:"select"
+						,width:180
+						,data:common.getPlant
+						,dataType:"all"
+						,must:true
+					},
+					{
+						title:"Cycle Spec"
+						,id:"cycle_spec"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"all"
+					},
+					{
+						title:"Tool 재질"
+						,id:"tool_mtrl_cd"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"all"
+					},
+					{
+						title:"SAFETY CLASS"
+						,id:"safe_class"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"all"
+					},
+					{
+						title:"TOOL 개수"
+						,id:"tool_cnt"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"int"
+					},
+					{
+						title:"PMAX"
+						,id:"pmax_val"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"int"
+					},
+					{
+						title:"CALL SIGN"
+						,id:"cllsgn_cd"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"all"
+					},
+					{
+						title:"단독 구분"
+						,id:"only_flag"
+						,type:"input"
+						,titleAlign:"center"
+						,switch:true
+						,checked:(formData[0].only_flag == "X")?true:false
+						,value:"X"
+						,margin:"0 20px"
+					}	
+				/*],	
+				[	
+					{
+						title:"S/N"
+						,id:"effctv_erlyst_sn"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"all"
+						,must:true
+					},
+					{
+						title:"시효일"
+						,id:"effctv_erlyst_dt"
+						,type:"date"
+						,width:180
+						,maxLength:50
+						,dataType:"date"
+						,must:true
+					},
+					{
+						title:"HANDLING LIFE"
+						,id:"hndlng_erlyst_life_val"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"int"
+						,must:true
+					},
+					{
+						title:"MECHANICAL LIFE"
+						,id:"mchncl_erlyst_life_val"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"int"
+						,must:true
+					}
+				],	
+				[
+					{
+						title:"S/N"
+						,id:"effctv_last_sn"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"all"
+						,must:true
+					},
+					{
+						title:"시효일"
+						,id:"effctv_last_dt"
+						,type:"date"
+						,width:180
+						,maxLength:50
+						,dataType:"date"
+						,must:true
+					},
+					{
+						title:"HANDLING LIFE"
+						,id:"hndlng_last_life_val"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"int"
+						,must:true
+					},
+					{
+						title:"MECHANICAL LIFE"
+						,id:"mchncl_last_life_val"
+						,type:"input"
+						,width:180
+						,maxLength:50
+						,dataType:"int"
+						,must:true
+					}*/
+				]]
+			}
+		]});
+	}	
+}
+$(document).ready(base.init);

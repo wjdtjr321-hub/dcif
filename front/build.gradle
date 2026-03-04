@@ -1,0 +1,110 @@
+plugins {
+	id 'org.springframework.boot' version '2.5.3'
+	id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+	id 'java'
+}
+
+group = 'com'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '16'
+
+apply plugin : 'java' 
+apply plugin : 'eclipse' 
+apply plugin : 'org.springframework.boot' 
+apply plugin : 'io.spring.dependency-management'
+apply plugin : 'war'
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+ext {
+	set('springCloudVersion', "2020.0.3")
+	set('log4j2.version', '2.15.0')	
+}
+
+dependencies {
+implementation 'org.springframework.boot:spring-boot-starter-mail'
+	implementation 'org.springframework.boot:spring-boot-starter-web'	
+	implementation 'org.springframework.boot:spring-boot-starter-websocket'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.2.0'
+	compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'    
+	runtimeOnly 'org.postgresql:postgresql'
+	implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'	
+	implementation 'javax.servlet:jstl'		
+    implementation 'org.springframework.boot:spring-boot-starter-log4j2'
+	implementation 'org.bgee.log4jdbc-log4j2:log4jdbc-log4j2-jdbc4.1:1.16'    
+	implementation group: 'org.json', name: 'json', version: '20210307'    
+    developmentOnly "org.springframework.boot:spring-boot-devtools"	
+    testImplementation 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'    	
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	implementation 'org.springframework.session:spring-session-data-redis'
+	implementation 'org.springframework.boot:spring-boot-starter-aop'	
+	implementation "org.aspectj:aspectjrt:1.9.6"	
+	implementation 'com.sun.mail:javax.mail:1.6.2'
+	implementation 'com.amazonaws:aws-java-sdk-ses:1.12.3'
+	implementation 'org.jsoup:jsoup:1.14.3'
+	implementation 'com.amazonaws:aws-java-sdk-s3:1.11.475'
+	implementation 'com.amazonaws:aws-java-sdk-secretsmanager:1.11.339'
+	implementation 'com.amazonaws:aws-encryption-sdk-java:1.6.0'
+	implementation 'commons-io:commons-io:2.11.0'
+	implementation 'org.apache.poi:poi:5.1.0'
+	implementation 'org.apache.poi:poi-ooxml:5.1.0'
+	implementation 'com.itextpdf:itextpdf:5.0.6'
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+	}
+}
+
+configurations {
+    all {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+    }
+}
+
+test {
+	useJUnitPlatform()
+}
+
+// --- Frontend build and copy tasks (Vite -> Spring Boot static) ---
+task npmInstall(type: Exec) {
+	workingDir "${projectDir}/frontend"
+	if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+		commandLine 'cmd', '/c', 'npm', 'install'
+	} else {
+		commandLine 'npm', 'install'
+	}
+}
+
+task buildFrontend(type: Exec) {
+	workingDir "${projectDir}/frontend"
+	if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+		commandLine 'cmd', '/c', 'npm', 'run', 'build'
+	} else {
+		commandLine 'npm', 'run', 'build'
+	}
+}
+
+buildFrontend.dependsOn npmInstall
+
+task copyFrontend(type: Copy) {
+	dependsOn buildFrontend
+	from("${projectDir}/frontend/dist")
+	into("${projectDir}/src/main/resources/static")
+}
+
+processResources.dependsOn copyFrontend
+

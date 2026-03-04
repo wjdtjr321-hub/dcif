@@ -1,0 +1,42 @@
+body {
+	padding:10px;
+	background-color:#f3f4f8;
+}
+
+.mainForm {
+	padding:5px;
+    background-color: #fff;
+	border-radius: 3px;
+    box-shadow: 0 4px 4px rgb(87 100 126 / 21%);
+}
+
+.searchBox {
+	position:relative;
+	border:1px solid #DADADA;
+	height: 50px;
+	background-color: #eceeef;
+}
+
+
+.mainForm  label.searchTitle {	
+	position:relative;
+	width:60px;
+	display:inline-block;
+	text-align:right;
+	margin:5px 0px;
+	color:#666;
+	font-weight:bold;
+	font-family:'NotoSansKR',Dotum,'돋움',Helvetica,"Apple SD Gothic Neo",sans-serif !important;
+}
+
+.mainForm  .searchBox .searchSmwi {
+	padding-left:10px;
+	width:120px;
+	position:relative;
+	display:inline-block;
+	text-align:left;
+	margin:5px 0px;
+	color:#666;
+	font-weight:bold;
+	font-family:'NotoSansKR',Dotum,'돋움',Helvetica,"Apple SD Gothic Neo",sans-serif !important;
+}

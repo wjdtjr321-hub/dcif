@@ -1,0 +1,149 @@
+<!doctype html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="index,nofollow"/>
+<title>Front</title>
+<link rel="stylesheet" href="/mes/front/common/css/style.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+<link rel="stylesheet" href="/mes/front/common/css/font.css">
+<link rel="stylesheet" href="/mes/front/common/css/button.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+<link rel="stylesheet" href="/mes/front/common/css/tui-grid.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+<link rel="stylesheet" href="/mes/front/master/assemblyCalendar/css/assemblyRemark.css">
+<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.scannerdetection.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.create.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/tui-grid.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+
+
+<script type="text/javascript" src="/mes/front/master/assemblyCalendar/js/assemblyRemark.js"></script>
+</head>
+<body>
+	<div style="display:flex;">
+		<div class="mainForm">
+			<div style="width:360px">
+				<div style="float:left;width:60%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+					<label class="inputTitle">날짜</label>
+					<div class="inputWrap">
+						<input type="text" id="date" autocomplete="off" disabled title="SO">
+						<div class="underline"></div>
+					</div>
+				</div>
+				<div style="float:left;width:40%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+					<label class="inputTitle">구분</label>
+					<div class="inputWrap">
+						<select class="customize" id="workCategory" onChange="base.categoryChange(this)"><option value="W">근무</option><option value="T">특근</option><option value="N">휴일</option></select>
+						<div class="underline"></div>
+					</div>
+				</div>
+				<div style="clear:both;height:80px">
+					<label class="inputTitle">Remark</label>
+					<div class="inputWrap">
+						<textarea id="remark" title="Remark"></textarea>
+						<div class="underline"></div>
+					</div>
+				</div>
+				<div style="float:left;width:50%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+					<label class="inputTitle"><span class="workType must">*</span>가동코드</label>
+					<div class="inputWrap">
+						<select class="customize" id="workType" onChange="base.getBreakType(this)"></select>
+						<div class="underline"></div>
+					</div>
+				</div>
+				<div style="float:left;width:50%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+					<label class="inputTitle"><span class="workTypeFactor must">*</span>Factor (%)</label>
+					<div class="inputWrap">
+						<input type="text" id="workTypeFactor" autocomplete="off" title="Factor">
+						<div class="underline"></div>
+					</div>
+				</div>
+				<div id="after_save">
+					<div style="float:left;width:50%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+						<label class="inputTitle" style="">현재일 이후 일괄반영</label>
+						<label class="switchWrap" style="width:60px;margin-left:0px;text-align:center;">
+							<input type="checkbox" id="multi_save_flag" name="multi_save_flag" class="switchInput" title="현재일 이후 일괄반영">
+							<span class="switchLabel" dataon="ON" dataoff="OFF"></span>
+							<span class="switchHandle"></span>
+						</label>
+					</div>
+					<div style="float:left;width:50%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+						<label class="inputTitle" style="">휴일포함</label>
+						<label class="switchWrap" style="width:60px;margin-left:0px;">
+							<input type="checkbox" id="multi_save_holiday_flag" name="multi_save_holiday_flag" class="switchInput" title="휴일포함">
+							<span class="switchLabel" dataon="ON" dataoff="OFF"></span>
+							<span class="switchHandle"></span>
+						</label>
+					</div>
+					<div style="float:left;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+						<label class="inputTitle">요일반복</label>
+						<div class="inputWrap">
+							<div class="switchTab">
+								<label><input type="checkbox" class="switch_check" name="multi_save_weekday" value="7"><span style="color:#CE2020">일</span></label>
+								<label><input type="checkbox" class="switch_check" name="multi_save_weekday" value="1"><span>월</span></label>
+								<label><input type="checkbox" class="switch_check" name="multi_save_weekday" value="2"><span>화</span></label>
+								<label><input type="checkbox" class="switch_check" name="multi_save_weekday" value="3"><span>수</span></label>
+								<label><input type="checkbox" class="switch_check" name="multi_save_weekday" value="4"><span>목</span></label>
+								<label><input type="checkbox" class="switch_check" name="multi_save_weekday" value="5"><span>금</span></label>
+								<label><input type="checkbox" class="switch_check" name="multi_save_weekday" value="6"><span style="color:#2020CE">토</span></label>
+							</div>
+						</div>
+					</div>
+					<div style="float:left;width:50%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+						<span class="inputArea">
+							<label class="inputTitle">반영기간(From)</label>
+							<div class="inputWrap">
+								<span style="display:inline-block;">
+									<input type="text" id="date_from" style="width:135px;" autocomplete="off" datetype="date" readonly="readonly">
+									<div class="underline"></div>
+								</span><img src="/mes/front/common/img/icon/calendar_icon.png" class="calendarIcon" target="date_from">
+							
+							</div>
+						</span>
+					</div>
+					<div style="float:left;width:50%;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+						<span class="inputArea">
+							<label class="inputTitle">반영기간(To)</label>
+							<div class="inputWrap">
+								<span style="display:inline-block;">
+									<input type="text" id="date_to" style="width:135px;" autocomplete="off" datetype="date" readonly="readonly">
+									<div class="underline"></div>
+								</span><img src="/mes/front/common/img/icon/calendar_icon.png" class="calendarIcon" target="date_to">
+							
+							</div>
+						</span>
+					</div>
+				</div>
+				<div style="clear:both">
+					<label class="inputTitle">가동시간</label>
+					<div class="inputWrap">
+						<input type="text" id="workTypeTime" autocomplete="off" disabled title="근무시간">
+						<div class="underline"></div>
+					</div>
+				</div>
+				<div style="clear:both;height:120px">
+					<label class="inputTitle">비가동시간</label>
+					<div class="inputWrap">
+						<div id="breakType" title="휴식시간"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="extend" style="width:500px;display:none;margin-left:10px;"></div>
+	</div>
+	<div class="btn-group" id="save_button"><button class="btn xlarge color blue save" onclick="base.save()">저장하기</button><button class="btn xlarge close" onclick="parent.popup.close()">취소</button></div>
+</body>
+</html>

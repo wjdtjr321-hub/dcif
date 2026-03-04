@@ -1,0 +1,73 @@
+server:
+  port: 9090
+  servlet:
+    context-path: /mes
+
+logging:
+  config: classpath:log4j2.xml
+
+spring:
+  config:
+    activate:
+      on-profile: default
+  redis:
+    host: localhost
+    port: 6379
+  session:
+    timeout: 60000
+    store-type: redis
+    redis:
+      flush-mode: on-save
+      namespace: spring:session
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dcif
+    username: dcif
+    password: 1234
+
+  mybatis:
+    mapper-locations: classpath:sql/mapper/**/**.xml
+
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:3000"
+            allow-credentials: true
+            allowedHeaders:
+              - x-requested-with
+              - authorization
+              - content-type
+              - credential
+              - X-AUTH-TOKEN
+              - X-CSRF-TOKEN
+            allowedMethods:
+              - POST
+              - GET
+              - PUT
+              - OPTIONS
+              - DELETE
+      default-filters:
+        - name: GlobalFilter
+          args:
+            baseMessage: Spring Cloud Gateway GlobalFilter
+            preLogger: true
+            postLogger: true
+      routes:
+        - id: home
+          uri: http://localhost:9091/
+          predicates:
+            - Path=/mes/
+          filters:
+            - RewritePath=/mes/(?<uri>.*), /mes/front/
+        - id: front
+          uri: http://localhost:9091/
+          predicates:
+            - Path=/mes/front/**
+        - id: master
+          uri: http://localhost:9092/
+          predicates:
+            - Path=/mes/master/**
+          filters:
+            - RewritePath=/mes/master/(?<path>.*), /mes/master/$\{path}  # URL 재작성

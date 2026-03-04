@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mapper.user.UserMapper">
+
+    <sql id="userReadCondition">
+        <if test="seq != null and seq != ''">
+            AND seq = ${seq}
+        </if>
+        <if test="id != null and id != ''">
+            AND user_id LIKE master.searchType(#{id})
+        </if>
+        <if test="id_like != null and id_like != ''">
+            AND user_id LIKE CONCAT('%', #{id_like}, '%')
+        </if>
+        <if test="user_id_multi != null and user_id_multi != ''">
+            AND user_id IN 
+            <foreach collection="user_id_multi" item="user_id_multi" open="(" close=")" separator=",">
+             #{user_id_multi}
+            </foreach>
+        </if>
+        <if test="id_multi != null and id_multi != ''">
+            AND 
+            <foreach collection="id_multi" item="user_id" open="(" close=")" separator="OR">
+                user_id LIKE master.searchType(#{user_id})
+            </foreach>
+        </if>
+        <if test="name != null and name != ''">
+            AND name LIKE master.searchType(#{name})
+        </if>
+        <if test="name_like != null and name_like != ''">
+            AND name LIKE CONCAT('%', #{name_like}, '%')
+        </if>
+        <if test="name_multi != null and name_multi != ''">
+            AND 
+            <foreach collection="name_multi" item="name" open="(" close=")" separator="OR">
+                name LIKE master.searchType(#{name})
+            </foreach>
+        </if>
+        <if test="department != null and department != ''">
+            AND department LIKE master.searchType(#{department})
+        </if> 
+        <if test="department_like != null and department_like != ''">
+            AND department LIKE CONCAT('%', #{department_like}, '%')
+        </if>
+        <choose>
+            <when test="status != null and status != ''">
+                AND status = #{status}
+            </when>
+            <when test="status_multi != null and status_multi != ''">
+                AND 
+                    <foreach collection="status_multi" item="status_multi" open="(" close=")" separator="OR">
+                         status = #{status_multi}
+                    </foreach>
+            </when>
+        </choose> 
+        <if test="tel != null and tel != ''">
+            AND tel LIKE master.searchType(#{tel})
+        </if> 
+        <if test="email != null and email != ''">
+            AND email LIKE master.searchType(#{email})
+        </if>
+        <if test="password != null and password != ''">
+            AND password = CRYPT(#(password),password)
+        </if>
+        <if test="position != null and position != ''">
+            AND position LIKE master.searchType(#{position})    
+        </if>
+        <if test="mobile != null and mobile != ''">
+            AND mobile LIKE master.searchType(#{mobile})    
+        </if>
+        <if test="auth_type != null and auth_type != ''">
+            AND auth_type LIKE master.searchType(#{auth_type})
+        </if>
+        <choose>
+            <when test = 'company == "L00445" and user_id == "admin1"'>
+                AND department LIKE '%1����%'
+            </when>
+            <when test = 'company == "L00445" and user_id == "admin2"'>
+                AND department LIKE '%2����%'
+            </when>
+        </choose>
+        <if test="depart_cd_like != null and depart_cd_like != ''">
+            AND depart_cd LIKE CONCAT('%', #{depart_cd_like}, '%')
+        </if>
+    </sql>
+  
+    <select id="userRead" resultType="java.util.HashMap">
+        /*+ user.userRead */
+        SELECT seq
+            ,company
+            ,user_id
+            ,name
+            ,CASE 
+                WHEN depart_cd IS NULL
+                    THEN department
+                ELSE (
+                        SELECT department
+                        FROM master.department
+                        WHERE company = u.company
+                            AND depart_cd = u.depart_cd
+                        )
+                END AS department
+            ,position
+            ,STATUS
+            ,(
+                SELECT code_name
+                FROM master.common_code
+                WHERE company IN (
+                        'COMMON'
+                        ,u.company
+                        )
+                    AND type = 'user_status'
+                    AND code = u.STATUS
+                ) AS status_name
+            ,tel
+            ,mobile
+            ,email
+            ,user_id AS id
+            ,first_nm
+            ,last_nm
+            ,hire_dt
+            ,depart_cd
+            ,fail_cnt
+            ,auth_type
+            ,(
+                SELECT code_name
+                FROM master.common_code
+                WHERE company IN (
+                        'COMMON'
+                        ,u.company
+                        )
+                    AND type = 'user_auth'
+                    AND code = u.auth_type
+                ) AS auth_type_name
+        FROM master.user u
+        WHERE company = #{company}
+            AND comp_type_cd IS NULL
+        <include refid="userReadCondition" />
+        <if test="sort != null and sortType != null">   
+            ORDER BY ${sort} ${sortType}
+        </if>
+        <if test="paging != null and pageSize != null and page != null">    
+            LIMIT ${pageSize} OFFSET (CAST(${page} AS int)-1) * ${pageSize}
+        </if>
+
+    </select>
+    
+    <select id="userReadSnk" resultType="java.util.HashMap">
+        SELECT
+            *
+        FROM
+            (SELECT 
+                t1.seq
+                ,t1.company
+                ,user_id
+                ,name
+                ,t1.depart_cd
+                ,position
+                ,status
+                ,(SELECT code_name FROM master.common_code WHERE company IN ('COMMON', t1.company) AND type = 'user_status' AND code = t1.status) AS status_name
+                ,tel
+                ,mobile
+                ,email
+                ,user_id AS id
+                ,first_nm
+                ,last_nm
+                ,hire_dt
+                ,fail_cnt
+                , d.department 
+                ,comp_type_cd
+           FROM 
+               master.user t1 
+           LEFT JOIN 
+             master.department d 
+             ON t1.depart_cd = d.depart_cd
+           ) u
+        WHERE
+            company = #{company}
+        AND comp_type_cd IS NULL
+        <include refid="userReadCondition" />
+        <if test="sort != null and sortType != null">    
+            ORDER BY ${sort} ${sortType}
+        </if>
+        <if test="paging != null and pageSize != null and page != null">    
+            LIMIT ${pageSize} OFFSET (CAST(${page} AS int)-1) * ${pageSize}
+        </if>
+
+    </select>
+
+    <select id="userCount" resultType="int">
+
+        SELECT
+            COUNT(0)
+        FROM
+            master.user
+        WHERE
+            company = #{company}
+        AND comp_type_cd IS NULL
+        <include refid="userReadCondition" />
+
+    </select>
+
+    <select id="userLogin" resultType="java.util.HashMap">
+        SELECT seq, user_id, username, email, status
+        FROM master.user
+        WHERE user_id = #{user_id} 
+        AND password = MD5(#{password})
+        AND status = '1'
+    </select>
+
+    <insert id="userCreate">
+        INSERT INTO master.user (user_id, username, password, email, status, created_at)
+        VALUES (#{user_id}, #{username}, MD5(#{password}), #{email}, '1', now())
+    </insert>
+
+    <update id="userUpdate">
+        UPDATE master.user
+        SET username = #{username},
+            email = #{email},
+            updated_at = now()
+        WHERE user_id = #{user_id}
+    </update>
+
+    <delete id="userDelete">
+        DELETE FROM master.user
+        WHERE user_id = #{user_id}
+    </delete>
+
+</mapper>

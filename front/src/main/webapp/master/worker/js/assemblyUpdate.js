@@ -1,0 +1,93 @@
+var base = {
+	init:function(){
+		base.load();
+	},
+	load:function(){
+		var param = {
+			assemb_worker_seq:hash.get("seq"),
+			worker_category:"A"
+		};
+		$.ajax({ 
+			type:"POST",
+			dataType:"json",
+			url:"/apsAssembly/worker/read",
+			data:param,
+			success:function(json, status, res){
+				try{
+					base.set(json);
+				}catch(e){
+					console.log(e);
+				}
+			},
+			error:function(e){
+				console.log(e);
+			}   
+		});
+	},
+	set:function(data){
+		var formData = data.data;
+		createForm.set({
+			width:1000
+			,title:"작업자 및 자격 수정"
+			,createBtnName:"수정하기"
+			,divisionType:null
+			,service:"/apsAssembly/worker/update"
+			,defaultValue:{
+				worker_category:"A"
+			}
+			,formData:formData
+			,beforeHandler:function(){
+				return true;
+			}
+			,afterHandler:function(json){
+				setTimeout(function(){
+					location.reload();
+				},500);
+			},
+			data:[{
+				name:"기본정보"
+				,data:
+				[[
+					{
+						title:"작업자 ID"
+						,id:"worker_id"
+						,type:"input"
+						,width:480
+						,maxLength:16
+						,dataType:"all"
+						,must:true
+						,disable:true
+					},		
+					{
+						title:"Category"
+						,id:"worker_category"
+						,type:"customize"
+						,width:235
+						,html:"<select class='customize' id='workcenter_category' title='workcenter_category' style='width:150px;'><option value='A'>조립</option></select>"	
+						,must:true
+						,disable:true
+					},
+					{
+						title:"Shift"
+						,id:"shift_code"
+						,type:"select"
+						,width:235
+						,dataType:"all"
+						,data:common.getShiftCode
+						,must:true
+					}
+				],[
+					{
+						title:"Remark"
+						,id:"remark"
+						,type:"input"
+						,width:970
+						,dataType:"all"
+						,must:true
+					}
+				]]
+			}
+		]});
+	}	
+}
+$(document).ready(base.init);

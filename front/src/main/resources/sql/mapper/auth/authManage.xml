@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mapper.auth.AuthManageMapper">
+
+	<!-- 권한그룹 조회 -->
+	<select id="readUserAuthGrp" resultType="java.util.HashMap">
+		SELECT
+			auth_grp_cd
+			,auth_grp_nm
+			,use_trot
+			,seq
+			,regps_epno
+			,reg_dtm
+			,udtps_epno
+			,udt_dtm
+		FROM
+			front.user_auth_grp
+		WHERE 1=1
+		AND company = #{company}
+		<if test="auth_grp_cd != null and auth_grp_cd != ''">
+		AND auth_grp_cd = #{auth_grp_cd}
+		</if>
+		<if test="keyword != null and keyword != ''">
+		AND auth_grp_nm ILIKE CONCAT('%', #{keyword}, '%')
+		</if>
+		ORDER BY seq
+	</select>
+	
+	<!-- 권한그룹메뉴 조회 -->
+	<select id="readUserAuthGrpMenu" resultType="java.util.HashMap">
+		SELECT 
+			 #{auth_grp_cd} AS auth_grp_cd
+			,'' AS is_edit
+			,COALESCE(m.btn_stp,'000') AS btn_stp
+			,SUBSTR(COALESCE(m.btn_stp,'000'),1,1) AS auth_manage
+			,m.ext_btn_stp
+			,m.regps_epno
+			,m.reg_dtm
+			,m.udtps_epno
+			,m.udt_dtm
+			,COALESCE(m.use_trot,'N') AS use_trot
+			,COALESCE(m.start_page_trot,'') AS start_page_trot
+			,s.company
+			,s.seq AS menu_seq
+			,s.depth
+			,s.main_menu_flag
+			,s.menu_type 
+			,s.code 
+			,s.name
+			,s.parent
+			,(select name from front.system_menu where code = s.parent) as parent_name
+		FROM front.system_menu s
+		LEFT OUTER JOIN front.user_auth_grp_menu m
+		 ON m.menu_seq = s.seq
+		AND m.auth_grp_cd = #{auth_grp_cd}
+		WHERE 1=1
+		AND s.company = #{company}
+		AND (s.deletion_flag IS NULL OR s.deletion_flag = '')
+		<if test="menu_name != ''">
+		AND s.name ILIKE CONCAT('%', #{menu_name}, '%')
+		</if>
+		ORDER BY sort
+	</select>
+	
+	<!-- 권한그룹메뉴 저장 -->
+	<update id="saveAuthGrpMenu" >
+		<foreach item="item" index="index" collection="menuUpdatedRows" open="" close="" separator=";">
+		WITH upsert	AS (
+			UPDATE front.user_auth_grp_menu
+			SET
+				<trim prefix="" prefixOverrides=",">
+					<if test="item.auth_manage != null and item.auth_manage != ''">
+					,btn_stp = #{item.auth_manage}
+					</if>
+					<if test="item.ext_btn_stp != null and item.ext_btn_stp != ''">
+					,ext_btn_stp = #{item.ext_btn_stp}
+					</if>
+					<if test="item.start_page_trot != null">
+					,start_page_trot = #{item.start_page_trot}
+					</if>
+					<if test="item.use_trot != null">
+					,use_trot = #{item.use_trot}
+					</if>
+					,udtps_epno = #{user_id} 
+					,udt_dtm = NOW()
+				</trim>	
+			WHERE 1=1
+			AND company = #{company}
+			AND auth_grp_cd = #{item.auth_grp_cd}
+			AND menu_seq = #{item.menu_seq}
+			RETURNING *
+		)
+		INSERT INTO front.user_auth_grp_menu
+		(
+			 company
+			,auth_grp_cd
+			,menu_seq
+			,btn_stp
+			,ext_btn_stp
+			,regps_epno
+			,reg_dtm
+			,start_page_trot
+			,use_trot
+		)  
+		SELECT 
+			 #{company}
+			,#{item.auth_grp_cd}
+			,#{item.menu_seq}
+			,#{item.auth_manage}
+			,''
+			,#{user_id}
+			,NOW()
+			,#{item.start_page_trot}
+			,#{item.use_trot}
+		WHERE 1=1
+		AND NOT EXISTS (SELECT * FROM upsert)
+		</foreach>
+	</update>
+	
+	<!-- 사용자 목록 조회 -->
+	<select id="readUserUserAuthGrp" resultType="java.util.HashMap">
+		SELECT
+			 u.user_id 
+			,u.name AS user_name
+			,u.department 
+			,u.position 
+			,u.status 
+			,COALESCE(uag.auth_grp_cd,'') AS auth_grp_cd
+			,COALESCE(uag.auth_grp_nm,'') AS auth_grp_nm
+		FROM master.user u  
+		LEFT JOIN front.user_auth_grp uag
+		 ON uag.auth_grp_cd = u.auth_grp_cd
+		WHERE 1=1
+		AND u.status = '1' --재직중
+		AND u.comp_type_cd IS NULL --당업체인력
+		<if test="condKeyword != null and condKeyword != ''">
+		AND ${condColumn} ILIKE CONCAT('%', #{condKeyword}, '%')
+		</if>
+		ORDER BY u.name, uag.auth_grp_nm
+	</select>
+	
+	<!-- 사용자 권한그룹 수정 -->
+	<update id="assignUserAuthGrpUsers">
+		<foreach item="item" index="index" collection="updatedRows" separator=";">
+		UPDATE master.user SET
+			auth_grp_cd = #{item.auth_grp_cd}
+		WHERE 1=1
+		AND company = #{company}
+		AND user_id = #{item.user_id}
+		</foreach>
+	</update>
+	
+	<!-- 사용자 추가권한 생성 -->
+	<insert id="addUserAuthAdd">
+		INSERT INTO front.user_auth_add
+		(
+			 company
+			,user_id
+			,menu_seq
+			,auth_trot
+			,btn_stp
+			,regps_epno
+			,reg_dtm
+			,start_page_trot
+		)VALUES
+		<foreach item="item" collection="createdRows" separator=",">
+		(
+			 #{company}        
+			,#{item.target_user_id}        
+			,#{item.menu_seq}       
+			,#{item.auth_trot}      
+			,#{item.btn_stp}        
+			,#{user_id}        
+			,NOW()             
+			,#{item.start_page_trot}
+		)
+		</foreach>
+	</insert>
+	
+	<!-- 사용자 추가권한 수정 -->
+	<update id="updateUserAuthAdd" >
+		<foreach item="item" collection="updatedRows" separator=";">
+		UPDATE front.user_auth_add SET
+			 auth_trot       = #{item.auth_trot}      
+			,btn_stp         = #{item.btn_stp}        
+			,udtps_epno      = #{user_id}             
+			,udt_dtm         = NOW()                  
+			,start_page_trot = #{item.start_page_trot}
+		WHERE 1=1
+		AND company  = #{company}
+		AND user_id  = #{item.target_user_id}
+		AND menu_seq = #{item.menu_seq}
+		</foreach>
+	</update>
+	
+	<!-- 사용자 추가권한 삭제 -->
+	<delete id="deleteUserAuthAdd">
+		<foreach item="item" collection="deletedRows" separator=";">
+		DELETE FROM front.user_auth_add
+		WHERE
+			company = #{company}
+		AND user_id = #{item.target_user_id}
+		AND menu_seq = #{item.menu_seq}::INT
+		</foreach>
+	</delete>
+	
+	<!-- 사용자 추가권한 조회 -->
+	<select id="readUserUserAddtionalAuth" resultType="java.util.HashMap">
+		SELECT
+			u.user_id 
+			,u.name		as user_name
+			,u.department 
+			,sm.parent
+			,(select name from front.system_menu where code = sm.parent) as parent_name
+			,sm.code 
+			,sm.name	as menu_name
+			,sm.menu_type 
+			,sm.seq as menu_seq
+			,sm.depth
+			,sm.main_menu_flag
+			,COALESCE(uaa.start_page_trot,'') AS start_page_trot
+			,uaa.btn_stp
+			,'' as is_edit
+			,SUBSTR(uaa.btn_stp,1,1) as auth_manage
+		FROM front.user_auth_add uaa
+		LEFT JOIN master.user u
+		 ON	uaa.user_id = u.user_id
+		LEFT JOIN front.system_menu sm
+		 ON sm.seq = uaa.menu_seq
+		<if test="keyword != null and keyword != ''">
+		WHERE 1=1
+		AND u.company = #{company}
+		AND (
+			u.name ILIKE CONCAT('%', #{keyword}, '%')
+			OR
+			u.user_id ILIKE CONCAT('%', #{keyword}, '%')
+			)
+		</if>
+		ORDER BY uaa.seq
+	</select>
+	
+	<!-- 권한그룹 전체 삭제 -->
+	<delete id="deleteUserAuthGrp">
+		DELETE FROM front.user_auth_grp
+		WHERE 1=1
+		AND company = #{company}
+	</delete>
+	
+	<!-- 권한그룹 생성 -->
+	<insert id="addUserAuthGrp" >
+		INSERT INTO front.user_auth_grp(
+			 company
+			,auth_grp_cd
+			,auth_grp_nm
+			,use_trot
+			,regps_epno
+			,reg_dtm
+		) VALUES (
+			 #{company}
+			,#{auth_grp_cd}
+			,#{auth_grp_nm}
+			,#{use_trot}
+			,#{user_id}
+			,NOW()
+		)
+	</insert>
+</mapper>

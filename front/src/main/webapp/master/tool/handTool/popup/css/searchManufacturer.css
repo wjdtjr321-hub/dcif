@@ -1,0 +1,36 @@
+html,body {
+	overflow:hidden;
+}
+
+.searchArea {
+	height:75px;
+	padding:0px 10px;
+}
+
+.tui-grid-container p {
+	margin-top:3px;
+	font-size:11px !important;
+	font-family:tahoma;
+}
+
+.searchInput-small{
+	float: left;
+	width: 150px;
+	padding: 10px;
+}
+
+.searchInput-large{
+	float: left;
+	width: 430px;
+	padding: 10px;
+}
+
+.searchBtn{
+	float: left;
+	width: 90px;
+	padding: 38px 10px 10px;
+}
+
+#grid{
+	margin-top: 20px;
+}

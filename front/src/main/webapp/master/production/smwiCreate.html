@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="robots" content="index,nofollow" />
+	<title>Front</title>
+	<link rel="stylesheet" href="/mes/front/common/css/style.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+	<link rel="stylesheet" href="/mes/front/common/css/font.css">
+	<link rel="stylesheet" href="/mes/front/common/css/button.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+	<link rel="stylesheet" href="/mes/front/master/production/css/smwiCreate.css">
+	<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/tui-grid.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+	<script type="text/javascript" src="/mes/front/master/production/js/smwiCreate.js"></script>
+</head>
+
+<body>
+	<div class="mainForm">
+		<div style="float:left;width:30%;border-bottom:1px solid #EAEAEA;padding-bottom:20px;padding-right:10px;">
+			<label class="inputTitle"><span class="must">*</span>Plant</label>
+			<div class="inputWrap">
+				<select id="plant" class="customize"></select>
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:70%;border-bottom:1px solid #EAEAEA;padding-bottom:20px;">
+			<label class="inputTitle"><span class="must">*</span>SMWI 코드</label>
+			<div class="inputWrap">
+				<input type="text" id="smwi_code" autocomplete="off" maxlength="20" style="text-transform: uppercase;">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:100%;border-bottom:1px solid #EAEAEA;padding-bottom:20px;">
+			<label class="inputTitle"><span class="must">*</span>SMWI 명</label>
+			<div class="inputWrap">
+				<input type="text" id="smwi_nm" autocomplete="off" maxlength="50">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:100%;border-bottom:1px solid #EAEAEA;padding-bottom:20px">
+			<label class="inputTitle"><span class="must">*</span>작업장</label>
+			<div class="inputWrap">
+				<select id="workcenter" class="customize"></select>
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:100%;">
+			<label class="inputTitle">비고</label>
+			<div class="inputWrap">
+				<input type="text" id="remark" autocomplete="off" maxlength="200">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="clear:both;"></div>
+	</div>
+	<div class="btn-group"><button class="btn xlarge color blue save" onclick="base.save()">생성하기</button><button
+			class="btn xlarge close" onclick="parent.popup.close()">취소</button></div>
+</body>
+
+</html>

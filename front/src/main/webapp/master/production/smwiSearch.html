@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="robots" content="index,nofollow" />
+	<title>Front</title>
+	<link rel="stylesheet" href="/mes/front/common/css/style.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+	<link rel="stylesheet" href="/mes/front/common/css/font.css">
+	<link rel="stylesheet" href="/mes/front/common/css/button.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+	<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+	<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+	<link rel="stylesheet" href="https://uicdn.toast.com/grid/latest/tui-grid.css">
+	<link rel="stylesheet" href="/mes/front/master/production/css/smwiSearch.css">
+	<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.create.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+	<script type="text/javascript" src="https://uicdn.toast.com/grid/latest/tui-grid.js"></script>
+	<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+	<script type="text/javascript" src="/mes/front/master/production/js/smwiSearch.js"></script>
+</head>
+
+<body>
+	<div class="mainForm">
+		<div id="searchBox" class="searchBox">
+			<div style="float:left;margin-left:10px;height:100%;">
+				<label class="searchTitle">SMWI 코드</label>
+				<div class="searchSmwi">
+					<input type="text" id="smwi_cd" autocomplete="off"
+						style="padding-left:10px;text-transform :uppercase;"
+						onkeypress="base.searchKeypress(this,event)">
+				</div>
+			</div>
+			<div style="float:left;margin-left:10px;height:100%;">
+				<label class="searchTitle">SMWI 명</label>
+				<div class="searchSmwi" style="width: 210px;">
+					<input type="text" id="smwi_nm" autocomplete="off" style="padding-left:10px;"
+						onkeypress="base.searchKeypress(this,event)">
+				</div>
+			</div>
+			<div style="float:right;margin-right:10px;height:100%;">
+				<button id="btnSmwi" class="btn middle" onclick="base.getSmwi(this)">조회</button>
+				<button id="btnSmwi" class="btn middle color blue" onclick="base.smwiCreatePop()"
+					style="margin-left: 5px;">신규</button>
+			</div>
+		</div>
+		<div id="topArea">
+			<div id="grid" style="border-left:1px solid #EAEAEA;"></div>
+		</div>
+		<div id="bottomArea">
+			<div id="grdAdd" style="border-left:1px solid #EAEAEA;"></div>
+		</div>
+	</div>
+	<div style="padding-top:5px;">
+		<div style="float:left;width:70%;padding-top:5px;height:100%;">
+			<span id="info" class="area"><img src="/mes/front/common/img/icon/information-white2.png">&nbsp;&nbsp;상단의
+				수순을 <strong style="color: teal;">Double Click</strong> 후 하단의 수순에 추가 후 적용 버튼을
+				클릭하세요.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong style="color: teal;">SMWI
+					코드, SMWI 명</strong> 포함 검색은 <strong style="color: teal;">*</strong> 을 사용하세요.</span>
+		</div>
+		<div class="btn-group" style="float:right">
+			<button class="btn xlarge color blue close" onclick="base.save_confirm()">적용</button>
+			<button class="btn xlarge close" onclick="parent.popup.close()" style="margin-left: -4px;">닫기</button>
+		</div>
+	</div>
+</body>
+
+</html>

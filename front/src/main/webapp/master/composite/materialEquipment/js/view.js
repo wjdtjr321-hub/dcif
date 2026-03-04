@@ -1,0 +1,104 @@
+var base = {
+	init:function(){
+		base.load();
+	},
+	load:function(){
+		var param = {
+			seq:hash.get("seq")
+			,attach:true
+			,attachTargetSeq:hash.get("seq")
+			,attachTargetName:"/master/materialEquipment/attach"
+		};
+		$.ajax({
+			type:"POST",
+			dataType:"json",
+			url:"/mes/master/materialEquipment/read",
+			data:param,
+			success:function(json, status, res){
+				try{
+					base.set(json);
+				}catch(e){
+					console.log(e);
+				}
+			},
+			error:function(e){
+				console.log(e);
+			}
+		});
+	},
+	set:function(data){
+		var formData = data.data;
+		var attachData = data.files;
+		createForm.set({
+			width:1000
+			,title:"자재 & 장비 조회"
+			,makeType:"view"
+			,divisionType:null
+			,service:"/master/materialEquipment/update"
+			,defaultValue:{
+				seq:hash.get("seq")
+				,attachDelete:"delete" // "delete = forever delete,update = deletion_flag = 'X'"
+			}
+			,formData:formData
+			,attachData:attachData
+			,beforeHandler:function(){
+				return true;
+			}
+			,afterHandler:function(json){
+				setTimeout(function(){
+					location.reload();
+				},500);
+			},
+			data:[{
+				name:"기본정보"
+				,data:
+				[[
+					{
+						title:"자재"
+						,id:"mtrl_cd"
+						,type:"input"
+						,width:300
+						,maxLength:50
+						,dataType:"all"
+						,must:true
+					},
+					{
+						title:"작업장"
+						,id:"workcenter_name"
+						,type:"select"
+						,width:200
+						,data:common.getWorkCenter
+						,must:true
+					},
+					{
+						title:"장비"
+						,id:"equipment_name"
+						,type:"select"
+						,width:200
+						,data:common.getEquipment
+						,must:true
+					},
+					{
+						title:"GMAX"
+						,id:"gmax_val"
+						,type:"input"
+						,width:115
+						,maxLength:50
+						,dataType:"int"
+						,must:true
+					},
+					{
+						title:"적용순서"
+						,id:"frst_sort_val"
+						,type:"input"
+						,width:115
+						,maxLength:50
+						,dataType:"int"
+						,must:true
+					}
+				]]
+			}
+		]});
+	}
+}
+$(document).ready(base.init);

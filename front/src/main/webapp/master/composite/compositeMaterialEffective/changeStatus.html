@@ -1,0 +1,107 @@
+<!doctype html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="index,nofollow"/>
+<title>Front</title>
+<link rel="stylesheet" href="/mes/front/common/css/style.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+<link rel="stylesheet" href="/mes/front/common/css/font.css">
+<link rel="stylesheet" href="/mes/front/common/css/button.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+<link rel="stylesheet" href="/mes/front/common/css/tui-grid.css">
+<link rel="stylesheet" href="/mes/front/master/composite/compositeMaterialEffective/css/changeStatus.css">
+<script type="text/javascript" src="/mes/front/common/js/tui-grid.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.create.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/master/composite/compositeMaterialEffective/js/changeStatus.js"></script>
+</head>
+<body>
+	<div class="mainForm">
+		<div style="float:left;width:30%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">Material</label>
+			<div class="inputWrap">
+				<input type="text" id="mtrl_cd" autocomplete="off" disabled title="material">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;width:20%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">Plant</label>
+			<div class="inputWrap">
+				<input type="text" id="plant_cd" autocomplete="off" disabled title="plant_cd">
+				<div class="underline"></div>
+			</div>
+		</div>	
+		<div style="float:left;width:30%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">Component</label>
+			<div class="inputWrap">
+				<input type="text" id="cmpnt_cd" autocomplete="off" disabled title="component">
+				<div class="underline"></div>
+			</div>
+		</div>	                      
+		<div style="float:left;width:20%;border-bottom:1px solid #EAEAEA;">
+			<label class="inputTitle">S/N</label>
+			<div class="inputWrap">
+				<input type="text" id="effctv_sn" autocomplete="off" disabled title="s/n" num="true">
+				<div class="underline"></div>
+			</div>
+		</div>
+		<div style="float:left;padding-right:10px;border-bottom:1px solid #EAEAEA;text-align:center;">
+			<label class="inputTitle">상태</label>
+			<div class="switchTab" style="margin-top:5px;">
+				<label><input type="radio" class="switch_radio" name="status" value="O" checked><span>Ice Off</span></label>
+				<label><input type="radio" class="switch_radio" name="status" value="I"><span>Ice In</span></label>
+				<label><input type="radio" class="switch_radio" name="status" value="E"><span>소진</span></label>
+			</div>
+		</div>
+		<div style="float:left;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;">
+			<label class="inputTitle">AMR</label>
+			<label class="switchWrap" style="width:60px;margin-left:0px;">
+				<input type="checkbox" id="amrFlag" class="switchInput">
+				<span class="switchLabel" dataon="ON" dataoff="OFF"></span>
+				<span class="switchHandle"></span>				
+			</label>		
+		</div>
+		<div style="float:left;padding-right:10px;border-bottom:1px solid #EAEAEA;">
+			<label class="inputTitle">작업자</label>
+			<div class="inputWrap">
+				<input type="text" id="workerId" autocomplete="off" >
+			</div>
+		</div>	
+		<div style="float:left;padding-right:10px;border-bottom:1px solid #EAEAEA;text-align:center;">
+			<label class="inputTitle">Tag 출력</label>
+			<div class="switchTab" style="margin-top:5px;">
+				<label><input type="radio" class="switch_radio" name="printType" value="H" checked><span>이력</span></label>
+				<label><input type="radio" class="switch_radio" name="printType" value="O"><span>Order</span></label>
+				<button class="btn" onclick="base.print()">프린트</button>				
+			</div>			
+		</div>
+		<div id="gridArea" style="clear:both;">
+			<h1 class="divisionTitle" target="form1">
+				사용 SO 목록
+				<button id="btnAddSo" class="btn middle addBtn">추가</button>
+			</h1>
+			<div id="form1"></div>  
+		</div>
+	</div>
+	<div class="btn-area">
+		<div class="btn-group">
+			<button class="btn xlarge color blue save" onclick="base.save()">변경</button>
+			<button class="btn xlarge close" onclick="parent.popup.close()">취소</button>
+		</div>
+	</div>
+</body>
+</html>

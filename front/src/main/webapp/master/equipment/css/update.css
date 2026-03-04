@@ -1,0 +1,85 @@
+@charset "utf-8";
+.addBtn {
+	position:absolute;
+	right:0px;
+	top:5px;
+	right:4px;
+}
+
+#form1 {
+	border-left:1px solid #EAEAEA;
+}
+
+.tui-grid-scrollbar-left-bottom {
+	border-left:none !important;
+}
+
+.mainForm .projectSelect select.customize {
+	height:30px !important;
+	width:910px !important;
+	vertical-align:middle;
+}
+
+.mainForm .projectSelect .btn {
+	height:30px;
+	vertical-align:middle;
+	margin-top:-2px;
+	margin-left:3px;
+	width:56px;
+}
+
+.projectArea {
+	overflow:overlay;
+	margin-top:5px;
+	border:1px solid #EAEAEA;
+	border-radius:3px;
+	height:172px;
+}
+
+.projectArea .line {
+	position:relative;
+	height:35px;
+	line-height:35px;
+	border-bottom:1px solid #EAEAEA;
+	padding:0px 10px;
+	color:#666;
+}
+
+.projectArea .line:hover {
+	background-color:#FAFAFA;
+}
+
+.projectArea .line .del {
+	cursor:pointer;
+	display:inline-block;
+	width:15px;
+	height:35px;
+	background:url(/mes/front/common/img/icon/close_16.png) center 12px no-repeat;
+	margin-right:5px;
+	vertical-align:middle;
+}
+
+
+.projectMent {
+	height:170px;
+	line-height:170px;
+	text-align:center;
+	font-size:11px;
+	color:#AAA;
+	letter-spacing:-1px;
+}
+
+input#project_code {
+	width:75% !important;
+}
+
+.btn.searchProject {
+	height:35px !important;
+	vertical-align:middle;
+	margin-top:-2px;
+	margin-left:3px;
+}
+
+.categoryBtn {
+	height:35px !important;
+}

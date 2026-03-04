@@ -1,0 +1,54 @@
+<!doctype html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="index,nofollow"/>
+<title>Front</title>
+<link rel="stylesheet" href="/mes/front/common/css/style.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.css">
+<link rel="stylesheet" href="/mes/front/common/css/font.css">
+<link rel="stylesheet" href="/mes/front/common/css/button.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.scrollbar.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/mes/front/common/css/jquery.toast.css">
+<link rel="stylesheet" href="/mes/front/common/css/ui.create.css">
+<link rel="stylesheet" href="/mes/front/common/css/tui-grid.css">
+<link rel="stylesheet" href="/mes/front/master/user/css/changeDepart.css">
+<script type="text/javascript" src="/mes/front/common/js/tui-grid.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.scrollbar.min.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/jquery.toast.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.popup.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.create.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/ui.form.js"></script>
+<script type="text/javascript" src="/mes/front/common/js/common.js"></script>
+<script type="text/javascript" src="/mes/front/master/user/js/changeDepart.js"></script>
+</head>
+<body>
+	<div class="mainForm">
+		<div style="clear:both;">
+			<h1 class="divisionTitle" target="form1">선택 목록</h1>
+			<div id="form1"></div>  
+		</div>
+		<div style="clear:both;">
+			<h1 class="divisionTitle">입력</h1>
+		</div>
+		<div name="departmentList">
+	        <div style="float:left;width:20%;padding-right:10px;border-bottom:1px solid #EAEAEA;padding-bottom:10px;" id="department_div" >
+	            <label class="inputTitle">부서</label>
+	            <div class="inputWrap">
+		        	<select class="customize update_obj" name="department" id="department" autocomplete="off" title="부서" style="width:180px;" >
+					</select>
+				</div>
+	        </div>
+	        <div style="padding-right:1px;padding-bottom:10px;height:70px"><!-- 강제 백그라운드 사이즈조절 --></div>
+        </div>
+	</div>
+	<div class="btn-area"><div class="btn-group"><button class="btn xlarge color blue save" id="save" onclick="base.save()">저장</button><button class="btn xlarge close" onclick="parent.popup.close()">닫기</button></div></div>
+</body>
+</html>
